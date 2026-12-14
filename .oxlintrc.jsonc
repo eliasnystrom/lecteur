@@ -1,0 +1,211 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": ["**/*.css.d.ts"],
+  "plugins": ["import", "jsdoc", "oxc", "promise", "react", "typescript", "unicorn", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "pedantic": "warn",
+    "perf": "warn",
+    "restriction": "warn",
+  },
+  "options": {
+    "reportUnusedDisableDirectives": "error",
+    "typeAware": true,
+    "typeCheck": true,
+  },
+  "env": {
+    "builtin": true,
+  },
+  "rules": {
+    "array-type": "error",
+    "complexity": [
+      "warn",
+      {
+        "max": 30,
+        "variant": "modified",
+      },
+    ],
+    "consistent-generic-constructors": "warn",
+    "consistent-return": "off",
+    "consistent-type-assertions": [
+      "warn",
+      {
+        "arrayLiteralTypeAssertions": "never",
+        "objectLiteralTypeAssertions": "never",
+      },
+    ],
+    "consistent-type-exports": [
+      "warn",
+      {
+        "fixMixedExportsWithInlineTypeSpecifier": true,
+      },
+    ],
+    "consistent-type-imports": [
+      "warn",
+      {
+        "fixStyle": "inline-type-imports",
+      },
+    ],
+    "default-case-last": "warn",
+    "dot-notation": "warn",
+    "explicit-function-return-type": [
+      "warn",
+      {
+        "allowConciseArrowFunctionExpressionsStartingWithVoid": true,
+        "allowExpressions": true,
+        "allowHigherOrderFunctions": true,
+        "allowIIFEs": true,
+        "allowTypedFunctionExpressions": true,
+      },
+    ],
+    "explicit-length-check": "off",
+    "grouped-accessor-pairs": "warn",
+    "logical-assignment-operators": "warn",
+    "no-array-method-this-argument": "warn",
+    "typescript/no-confusing-void-expression": [
+      "warn",
+      {
+        "ignoreArrowShorthand": true,
+      },
+    ],
+    "no-floating-promises": "off",
+    "no-inferrable-types": "warn",
+    "no-inline-comments": "off",
+    "no-invalid-void-type": [
+      "warn",
+      {
+        "allowAsThisParameter": true,
+        "allowInGenericTypeArguments": true,
+      },
+    ],
+    "no-unnecessary-condition": "error",
+    "no-var": "error",
+    "object-shorthand": "warn",
+    "operator-assignment": "warn",
+    "prefer-const": [
+      "error",
+      {
+        "destructuring": "all",
+        "ignoreReadBeforeAssign": false,
+      },
+    ],
+    "prefer-destructuring": [
+      "warn",
+      {
+        "array": true,
+        "object": true,
+      },
+      {
+        "enforceForRenamedProperties": false,
+      },
+    ],
+    "prefer-find": "warn",
+    "prefer-includes": "warn",
+    "prefer-keyboard-event-key": "warn",
+    "prefer-logical-operator-over-ternary": "warn",
+    "prefer-negative-index": "warn",
+    "prefer-object-from-entries": "warn",
+    "prefer-optional-catch-binding": "warn",
+    "prefer-readonly": "warn",
+    // would if it were only arrays
+    "prefer-readonly-parameter-types": "off",
+    "prefer-reduce-type-parameter": "warn",
+    "prefer-return-this-type": "warn",
+    "prefer-rest-params": "warn",
+    "prefer-spread": "warn",
+    "prefer-structured-clone": "warn",
+    "prefer-template": "warn",
+    "prefer-ternary": ["warn", "only-single-line"],
+    "strict-boolean-expressions": "off",
+    "strict-void-return": "off",
+    "switch-exhaustiveness-check": [
+      "warn",
+      {
+        "allowDefaultCaseForExhaustiveSwitch": true,
+        "considerDefaultExhaustiveForUnions": true,
+      },
+    ],
+    "import/consistent-type-specifier-style": ["warn", "prefer-top-level-if-only-type-imports"],
+    "import/first": "error",
+    "import/max-dependencies": [
+      "warn",
+      {
+        "max": 15,
+        "ignoreTypeImports": true,
+      },
+    ],
+    "import/newline-after-import": "error",
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css"],
+      },
+    ],
+    "jsdoc/require-param": "off",
+    "jsdoc/require-param-type": "off",
+    "jsdoc/require-returns-type": "off",
+    "jsdoc/require-returns": "off",
+    "promise/always-return": "off",
+    "promise/avoid-new": "warn",
+    "react/function-component-definition": [
+      "warn",
+      {
+        "namedComponents": "function-declaration",
+        "unnamedComponents": "arrow-function",
+      },
+    ],
+    "react/jsx-filename-extension": [
+      "warn",
+      {
+        "extensions": [".jsx", ".tsx"],
+      },
+    ],
+    "react/jsx-fragments": "warn",
+    "react/jsx-no-literals": "off",
+    "react/jsx-pascal-case": "warn",
+    "react/react-in-jsx-scope": "off",
+    "react/self-closing-comp": "warn",
+  },
+  "overrides": [
+    {
+      "files": ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
+      "rules": {
+        "explicit-function-return-type": "off",
+        "explicit-module-boundary-types": "off",
+        "no-unsafe-argument": "off",
+        "no-unsafe-assignment": "off",
+        "no-unsafe-call": "off",
+        "no-unsafe-declaration-merging": "off",
+        "no-unsafe-enum-assignment": "off",
+        "no-unsafe-enum-comparison": "off",
+        "no-unsafe-function-type": "off",
+        "no-unsafe-member-access": "off",
+        "no-unsafe-return": "off",
+        "no-unsafe-type-assertion": "off",
+        "no-unsafe-unary-minus": "off",
+      },
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "no-new": "off",
+        "no-useless-constructor": "off",
+        "max-classes-per-file": "off",
+        "import/max-dependencies": "off",
+        "explicit-function-return-type": "off",
+        "no-explicit-any": "off",
+        "no-extraneous-class": "off",
+        "no-non-null-assertion": "off",
+        "no-unsafe-argument": "off",
+        "no-unsafe-member-access": "off",
+        "no-unsafe-return": "off",
+        "no-unsafe-type-assertion": "off",
+        "non-nullable-type-assertion-style": "off",
+        "unbound-method": "off",
+        "vitest/no-conditional-in-test": "off",
+        "vitest/require-mock-type-parameters": "off",
+      },
+    },
+  ],
+}
