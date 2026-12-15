@@ -72,7 +72,14 @@
     "explicit-length-check": "off",
     "grouped-accessor-pairs": "warn",
     "logical-assignment-operators": "warn",
+    "no-array-callback-reference": "off",
     "no-array-method-this-argument": "warn",
+    "no-console": [
+      "warn",
+      {
+        "allow": ["info", "warn", "error"]
+      }
+    ],
     "typescript/no-confusing-void-expression": [
       "warn",
       {
