@@ -45,6 +45,7 @@
         "objectLiteralTypeAssertions": "never",
       },
     ],
+    "consistent-type-definitions": "warn",
     "consistent-type-exports": [
       "warn",
       {
@@ -77,8 +78,8 @@
     "no-console": [
       "warn",
       {
-        "allow": ["info", "warn", "error"]
-      }
+        "allow": ["info", "warn", "error"],
+      },
     ],
     "typescript/no-confusing-void-expression": [
       "warn",
