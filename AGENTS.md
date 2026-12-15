@@ -17,7 +17,7 @@ The repository is still a small work in progress. Prefer extending the existing 
 
 ## Setup and commands
 
-Use Node.js 22 and npm. Install the locked dependency set with:
+Use Node.js 26 and npm. Install the locked dependency set with:
 
 ```sh
 npm ci
