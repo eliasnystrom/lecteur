@@ -1,6 +1,6 @@
 # Lecteur
 
-WIP
+Lecteur is a client-only French reader with an offline sample dictionary and persistent vocabulary tracking. Read from the starter library or paste your own text, click French words for definitions, and mark them as **Learning** or **Known**.
 
 ## Formatting
 

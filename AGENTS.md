@@ -31,16 +31,17 @@ Common commands:
 | `npm run format`       | Format supported files with Oxfmt                      |
 | `npm run format:check` | Check formatting without modifying files               |
 | `npm run lint`         | Run type-aware Oxlint checks                           |
+| `npm run lint:strict`  | Run Oxlint and fail on warnings                        |
 | `npm run test:run`     | Run the Vitest suite once                              |
 | `npm test`             | Run Vitest in watch mode                               |
 | `npm run build`        | Type-check the project and create the production build |
 | `npm run css-types`    | Regenerate CSS Module declarations                     |
 
-For code changes, verify with the same quality checks used by CI:
+For code changes, run the build and lint checks used by CI:
 
 ```sh
 npm run format:check
-npm run lint
+npm run lint:strict
 npm run test:run
 npm run build
 ```
