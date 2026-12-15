@@ -24,5 +24,8 @@ export default defineConfig({
   },
   test: {
     environment: "happy-dom",
+    clearMocks: true,
+    restoreMocks: true,
+    setupFiles: ["./src/test/setup.ts"],
   },
 });
