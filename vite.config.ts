@@ -1,10 +1,9 @@
 import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
-import { defineConfig } from "vitest/config";
 import { patchCssModules } from "vite-css-modules";
+import { defineConfig } from "vitest/config";
 
 // https://vite.dev/config/
-// oxlint-disable-next-line import/no-default-export
 export default defineConfig({
   plugins: [
     react({ compiler: true }),

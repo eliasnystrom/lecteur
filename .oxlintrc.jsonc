@@ -187,6 +187,12 @@
   },
   "overrides": [
     {
+      "files": ["**/*.config.*"],
+      "rules": {
+        "import/no-default-export": "off",
+      },
+    },
+    {
       "files": ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
       "rules": {
         "explicit-function-return-type": "off",
