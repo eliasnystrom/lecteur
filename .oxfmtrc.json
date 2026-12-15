@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["**/*.css.d.ts"],
-  "endOfLine": "lf"
+  "ignorePatterns": [
+    "**/*.css.d.ts"
+  ],
 }
