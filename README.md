@@ -2,13 +2,29 @@
 
 Lecteur is a client-only French reader with an offline sample dictionary and persistent vocabulary tracking. Read from the starter library or paste your own text, click French words for definitions, and mark them as **Learning** or **Known**.
 
+## Requirements
+
+Use Node.js 26 and npm 12. Install the locked dependency set with `npm ci`.
+Run `npm run dev` to start the development server.
+
+## Quality checks
+
+Run the complete local check with `npm run check`, or run each step separately:
+
+- `npm run format:check`
+- `npm run lint:strict`
+- `npm run test:run`
+- `npm run build` (type-check and production build)
+
 ## Formatting
 
 Format the project with `npm run format`, or check formatting without changing files with `npm run format:check`.
 
 ## Linting
 
-Run `npm run lint` to check the project with Oxlint. The lint configuration is maintained in `.oxlintrc.jsonc`.
+Run `npm run lint` for TypeScript, React, and accessibility checks with Oxlint plus CSS Module checks with Stylelint. Use `npm run lint:strict` to fail on Oxlint warnings.
+
+Run `npm run lint:css` to check only CSS, or `npm run lint:css:fix` to apply supported automatic fixes. The lint configurations are maintained in `.oxlintrc.jsonc` and `stylelint.config.mjs`.
 
 ## Unit tests
 
@@ -29,6 +45,6 @@ reusable storage, hooks, and UI primitives live in `src/shared/`.
 
 ## CSS Modules
 
-The app keeps global styles in `src/index.css` and component-scoped styles in `*.module.css` files. `vite-css-modules` patches Vite's CSS Module handling and generates typed declarations with source maps.
+For coding conventions, see [AGENTS.md](./AGENTS.md).
 
-Import a module as `import styles from './App.module.css'` and reference classes through `styles.className`. Run `npm run css-types` to regenerate declarations for CSS Modules without starting Vite.
+`vite-css-modules` patches Vite's CSS Module handling and generates typed declarations with source maps. Run `npm run css-types` to regenerate declarations without starting Vite.
