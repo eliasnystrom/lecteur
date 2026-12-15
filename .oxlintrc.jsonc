@@ -1,8 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "ignorePatterns": [
-    "**/*.css.d.ts"
-  ],
+  "ignorePatterns": ["**/*.css.d.ts"],
   "plugins": [
     "import",
     "jsdoc",
@@ -12,7 +10,7 @@
     "react",
     "typescript",
     "unicorn",
-    "vitest"
+    "vitest",
   ],
   "categories": {
     "correctness": "error",
@@ -128,10 +126,7 @@
     "prefer-spread": "warn",
     "prefer-structured-clone": "warn",
     "prefer-template": "warn",
-    "prefer-ternary": [
-      "warn",
-      "only-single-line"
-    ],
+    "prefer-ternary": ["warn", "only-single-line"],
     "strict-boolean-expressions": "off",
     "strict-void-return": "off",
     "switch-exhaustiveness-check": [
@@ -141,10 +136,7 @@
         "considerDefaultExhaustiveForUnions": true,
       },
     ],
-    "import/consistent-type-specifier-style": [
-      "warn",
-      "prefer-top-level-if-only-type-imports"
-    ],
+    "import/consistent-type-specifier-style": ["warn", "prefer-top-level-if-only-type-imports"],
     "import/first": "error",
     "import/max-dependencies": [
       "warn",
@@ -157,9 +149,7 @@
     "import/no-unassigned-import": [
       "warn",
       {
-        "allow": [
-          "**/*.css"
-        ],
+        "allow": ["**/*.css"],
       },
     ],
     "jsdoc/require-param": "off",
@@ -178,10 +168,7 @@
     "react/jsx-filename-extension": [
       "warn",
       {
-        "extensions": [
-          ".jsx",
-          ".tsx"
-        ],
+        "extensions": [".jsx", ".tsx"],
       },
     ],
     "react/jsx-fragments": "warn",
@@ -192,12 +179,7 @@
   },
   "overrides": [
     {
-      "files": [
-        "**/*.js",
-        "**/*.jsx",
-        "**/*.mjs",
-        "**/*.cjs"
-      ],
+      "files": ["**/*.js", "**/*.jsx", "**/*.mjs", "**/*.cjs"],
       "rules": {
         "explicit-function-return-type": "off",
         "explicit-module-boundary-types": "off",
@@ -215,10 +197,7 @@
       },
     },
     {
-      "files": [
-        "**/*.test.ts",
-        "**/*.test.tsx"
-      ],
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
       "rules": {
         "no-new": "off",
         "no-useless-constructor": "off",
