@@ -4,6 +4,9 @@
     "target": "esnext",
     "lib": ["esnext", "dom"],
     "module": "esnext",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
     "types": ["vite/client"],
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,

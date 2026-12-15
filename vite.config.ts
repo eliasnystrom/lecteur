@@ -1,4 +1,5 @@
 import react from "@vitejs/plugin-react";
+import { fileURLToPath, URL } from "node:url";
 import { defineConfig } from "vitest/config";
 import { patchCssModules } from "vite-css-modules";
 
@@ -12,6 +13,11 @@ export default defineConfig({
       declarationMap: true,
     }),
   ],
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
   test: {
     environment: "happy-dom",
   },
