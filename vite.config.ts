@@ -13,6 +13,11 @@ export default defineConfig({
       declarationMap: true,
     }),
   ],
+  css: {
+    modules: {
+      localsConvention: "camelCase",
+    },
+  },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url)),
