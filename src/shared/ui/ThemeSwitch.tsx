@@ -1,10 +1,8 @@
-import type { ReactElement } from "react";
-
 import type { IconName, ThemePreference } from "@/shared/types";
-
+import type { ReactElement } from "react";
+import accessibilityStyles from "./Accessibility.module.css";
 import { Icon } from "./Icon";
-
-import styles from "@/App.module.css";
+import styles from "./ThemeSwitch.module.css";
 
 interface ThemeOption {
   icon: IconName;
@@ -25,20 +23,20 @@ interface ThemeSwitchProps {
 
 export function ThemeSwitch({ preference, setPreference }: ThemeSwitchProps): ReactElement {
   return (
-    <fieldset className={styles.themeSwitch}>
-      <legend className={styles.visuallyHidden}>Color theme</legend>
+    <fieldset className={styles.switch}>
+      <legend className={accessibilityStyles.visuallyHidden}>Color theme</legend>
       {THEME_OPTIONS.map((option) => (
         <button
           aria-label={`${option.label} theme`}
           aria-pressed={preference === option.value}
-          className={styles.themeOption}
+          className={styles.option}
           key={option.value}
           onClick={() => setPreference(option.value)}
           title={`${option.label} theme`}
           type="button"
         >
           <Icon name={option.icon} size={15} />
-          <span className={styles.themeLabel}>{option.label}</span>
+          <span className={styles.label}>{option.label}</span>
         </button>
       ))}
     </fieldset>
