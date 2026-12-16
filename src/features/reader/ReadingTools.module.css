@@ -1,0 +1,64 @@
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  > button {
+    display: grid;
+    min-width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 7px;
+    color: var(--ink-soft);
+    background: transparent;
+
+    &:disabled {
+      opacity: 0.38;
+    }
+
+    &:hover:not(:disabled) {
+      color: var(--ink);
+      background: var(--surface-muted);
+    }
+  }
+
+  > .focus {
+    display: inline-flex;
+    padding-inline: 8px;
+    gap: 5px;
+    font-size: 11px;
+
+    &[aria-pressed="true"] {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+    }
+
+    > span {
+      @media (width <= 680px) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+.small-a {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+}
+
+.large-a {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  margin: 0 5px;
+  background: var(--border);
+}

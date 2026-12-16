@@ -1,0 +1,32 @@
+.heading {
+  padding: clamp(32px, 7vw, 64px) clamp(25px, 8vw, 78px) 28px;
+  border-bottom: 1px solid var(--border);
+
+  h1 {
+    max-width: 620px;
+    margin: 17px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 7vw, 58px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+
+  > p {
+    margin: 14px 0 0;
+    color: var(--ink-soft);
+    font-size: 13px;
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}

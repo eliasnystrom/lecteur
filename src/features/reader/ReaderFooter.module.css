@@ -1,0 +1,38 @@
+.footer {
+  display: flex;
+  align-items: center;
+  padding: 18px clamp(25px, 8vw, 78px);
+  border-top: 1px solid var(--border);
+  gap: 18px;
+  color: var(--ink-faint);
+  font-size: 11px;
+
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  > button {
+    padding: 4px 0;
+    margin-left: auto;
+    color: var(--accent-strong);
+    background: transparent;
+    font-weight: 700;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  @media (width <= 520px) {
+    align-items: flex-start;
+    flex-wrap: wrap;
+
+    > button {
+      width: 100%;
+      margin-left: 0;
+      text-align: left;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+.translation {
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--surface);
+
+  > span {
+    color: var(--ink-faint);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  > p {
+    margin: 6px 0 0;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  > small {
+    display: block;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
