@@ -1,13 +1,40 @@
 # AGENTS.md
 
-These instructions apply to the entire repository.
+These repository-wide instructions are for coding agents and contributors making
+changes to the codebase.
+
+## Document purposes
+
+- `README.md` is the project-facing guide: what Lecteur does, how to set it up,
+  which commands to run, and how its public architecture and extension points work.
+- `AGENTS.md` is the implementation guide: repository-specific constraints and
+  conventions that apply while changing code.
+- Keep information in one authoritative document. Do not copy the same guidance, or
+  equivalent paraphrases, into both documents. Link to the other document when
+  context is needed.
+- Put setup and command documentation in `README.md`; put coding conventions and
+  change-making constraints here in `AGENTS.md`.
 
 ## Project
 
 - Prefer extending the existing structure over introducing application-wide frameworks or abstractions without a clear need.
 
-## Setup and commands
+## CSS Modules
 
-See README.md for setup and commands.
+- Keep component-specific styles in a colocated `<Component>.module.css` file and import it
+  relative to the component. For example, `WordPopover.tsx` owns
+  `WordPopover.module.css`.
+- Use module-local class names without repeating the component or feature name. For
+  example, `Reader.module.css` exposes `view` and `column`, not `reader-view` and
+  `reader-column`.
+- Use CSS nesting for descendant, state, variant, and responsive selectors owned by a
+  class instead of repeating their parent selector.
+- Reserve `src/App.module.css` for `App.tsx` shell and theme styles. Do not import it from
+  child components.
+- Put reusable styles in a separate CSS Module at the narrowest shared location. Only
+  genuinely cross-feature UI styles belong in `src/shared/`.
+- Keep `src/index.css` limited to document-level global resets and behavior.
+
+## Working changes
 
 - Preserve unrelated user changes and keep fixes narrowly scoped to the requested behavior.
