@@ -81,6 +81,7 @@
         "allow": ["info", "warn", "error"],
       },
     ],
+    "no-optional-chaining": "off",
     "typescript/no-confusing-void-expression": [
       "warn",
       {
@@ -135,6 +136,7 @@
     "prefer-structured-clone": "warn",
     "prefer-template": "warn",
     "prefer-ternary": ["warn", "only-single-line"],
+    "vitest/require-test-timeout": "off",
     "strict-boolean-expressions": "off",
     "strict-void-return": "off",
     "switch-exhaustiveness-check": [
