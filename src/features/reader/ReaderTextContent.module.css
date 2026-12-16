@@ -1,0 +1,27 @@
+.text {
+  padding: 18px clamp(25px, 8vw, 78px) 54px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.92;
+
+  &[data-size="small"] {
+    font-size: 17px;
+  }
+
+  &[data-size="large"] {
+    font-size: 22px;
+  }
+
+  > p {
+    margin: 1.55em 0 0;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  @media (width <= 520px) {
+    padding-inline: 25px;
+  }
+}

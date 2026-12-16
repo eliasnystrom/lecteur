@@ -1,0 +1,27 @@
+.hint {
+  display: flex;
+  align-items: center;
+  padding: 13px clamp(25px, 8vw, 78px);
+  gap: 11px;
+  color: var(--ink-soft);
+  background: var(--accent-soft);
+  font-size: 12px;
+  line-height: 1.5;
+
+  strong {
+    color: var(--accent-strong);
+  }
+}
+
+.icon {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: 7px;
+  color: var(--accent-strong);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+}

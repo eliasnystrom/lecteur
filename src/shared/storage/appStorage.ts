@@ -1,4 +1,4 @@
-import type { ReaderText } from "@/features/reader";
+import { isReaderTextMood, type ReaderText } from "@/features/reader/types";
 import type { WordStatuses } from "@/features/vocabulary";
 import type { ThemePreference } from "@/shared/types";
 
@@ -37,7 +37,7 @@ function isReaderText(value: unknown): value is ReaderText {
     typeof candidate.author === "string" &&
     typeof candidate.description === "string" &&
     typeof candidate.difficulty === "string" &&
-    (candidate.mood === "blue" || candidate.mood === "rose" || candidate.mood === "sage") &&
+    isReaderTextMood(candidate.mood) &&
     Array.isArray(candidate.paragraphs) &&
     candidate.paragraphs.every((paragraph) => typeof paragraph === "string")
   );

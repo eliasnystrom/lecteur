@@ -1,0 +1,48 @@
+.view {
+  min-height: 100%;
+  padding: clamp(24px, 5vw, 56px);
+  background:
+    radial-gradient(
+      circle at top left,
+      color-mix(in srgb, var(--sage) 10%, transparent),
+      transparent 36%
+    ),
+    var(--canvas);
+
+  @media (width <= 640px) {
+    padding: 20px 12px 32px;
+  }
+}
+
+.column {
+  width: min(100%, 790px);
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 0;
+  margin-bottom: 19px;
+  gap: 6px;
+  color: var(--ink-soft);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 650;
+
+  &:hover {
+    color: var(--accent-strong);
+  }
+}
+
+.paper {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+
+  @media (width <= 640px) {
+    border-radius: 12px;
+  }
+}

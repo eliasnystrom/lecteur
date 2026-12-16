@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
-
-import { tokenizeParagraph } from "./tokenize";
+import { countWords, tokenizeParagraph } from "./tokenize";
 
 describe("tokenizeParagraph", () => {
   it("keeps apostrophes inside French words", () => {
@@ -29,5 +28,11 @@ describe("tokenizeParagraph", () => {
       "paragraph-2-word-9",
       "paragraph-2-text-14",
     ]);
+  });
+});
+
+describe("countWords", () => {
+  it("counts words with apostrophes as one word", () => {
+    expect(countWords("C’est l’heure de lire.")).toBe(4);
   });
 });
