@@ -4,10 +4,10 @@
   justify-content: space-between;
   padding: 18px;
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: var(--radius-card);
   gap: 18px;
   background: var(--surface-raised);
-  box-shadow: 0 1px 0 rgb(31 41 37 / 4%);
+  box-shadow: var(--shadow-xs);
 
   h2 {
     margin: 14px 0 0;
@@ -56,7 +56,7 @@
       place-items: center;
 
       &:hover {
-        color: #a54b46;
+        color: var(--destructive);
       }
     }
   }

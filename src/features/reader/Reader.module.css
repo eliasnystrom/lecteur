@@ -37,7 +37,7 @@
 
 .paper {
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius-dialog);
   background: var(--surface-raised);
   box-shadow: var(--shadow-sm);
   overflow: hidden;

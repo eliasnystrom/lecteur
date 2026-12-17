@@ -14,7 +14,7 @@
   > textarea {
     width: 100%;
     border: 1px solid var(--border-strong);
-    border-radius: 9px;
+    border-radius: var(--radius-control);
     color: var(--ink);
     background: var(--surface);
     outline: none;

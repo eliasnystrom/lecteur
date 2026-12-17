@@ -2,10 +2,9 @@ import { clsx } from "clsx";
 import type { ReactElement } from "react";
 
 import { readingTime, type ReaderText } from "@/features/reader";
-import { Icon } from "@/shared/ui";
+import { Button, Eyebrow, Icon } from "@/shared/ui";
 
 import styles from "./FeaturedTextCard.module.css";
-import buttonStyles from "@/shared/ui/Button.module.css";
 
 interface FeaturedTextCardProps {
   onSelect: (text: ReaderText) => void;
@@ -16,7 +15,7 @@ export function FeaturedTextCard({ onSelect, text }: FeaturedTextCardProps): Rea
   return (
     <article className={clsx(styles.card, styles.sage)}>
       <div className={styles.copy}>
-        <p className={styles.eyebrow}>A gentle place to start</p>
+        <Eyebrow>A gentle place to start</Eyebrow>
         <h2>{text.title}</h2>
         <p className={styles.excerpt}>
           “Chaque matin, Camille quitte son appartement pendant que la ville commence à s’éveiller.”
@@ -26,15 +25,10 @@ export function FeaturedTextCard({ onSelect, text }: FeaturedTextCardProps): Rea
           <span aria-hidden="true">•</span>
           <span>{readingTime(text)} min read</span>
         </div>
-        <button
-          aria-label={`Open ${text.title}`}
-          className={buttonStyles.light}
-          onClick={() => onSelect(text)}
-          type="button"
-        >
+        <Button aria-label={`Open ${text.title}`} variant="light" onClick={() => onSelect(text)}>
           Start reading
           <Icon name="arrow" size={17} />
-        </button>
+        </Button>
       </div>
       <div aria-hidden="true" className={styles.artwork}>
         <span className={styles.sun} />

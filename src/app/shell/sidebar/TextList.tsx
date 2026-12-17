@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import type { ReaderTextsModel } from "@/features/reader";
-import { Icon } from "@/shared/ui";
+import { IconButton } from "@/shared/ui";
 
 import styles from "./TextList.module.css";
 
@@ -16,9 +16,7 @@ export function TextList({ reader, workspace }: TextListProps): ReactElement {
     <section className={styles.texts}>
       <div className={styles.heading}>
         <span>Your texts</span>
-        <button aria-label="Add a text" onClick={workspace.openAddText} type="button">
-          <Icon name="plus" size={17} />
-        </button>
+        <IconButton icon="plus" iconSize={17} label="Add a text" onClick={workspace.openAddText} />
       </div>
       <div className={styles.list}>
         {reader.texts.map(text => (

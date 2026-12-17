@@ -4,7 +4,7 @@
   min-height: 310px;
   grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
   border: 1px solid color-mix(in srgb, var(--sage) 52%, var(--border));
-  border-radius: 22px;
+  border-radius: var(--radius-dialog);
   background: var(--featured-wash);
   box-shadow: var(--shadow-sm);
   isolation: isolate;
@@ -25,15 +25,6 @@
   align-items: flex-start;
   padding: clamp(28px, 5vw, 52px);
   flex-direction: column;
-
-  > .eyebrow {
-    margin: 0;
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
 
   h2 {
     max-width: 540px;

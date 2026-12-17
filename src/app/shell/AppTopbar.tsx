@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import { ReadingTools, type ReaderText } from "@/features/reader";
 import type { ThemeModel } from "@/shared/hooks";
-import { Icon, ThemeSwitch } from "@/shared/ui";
+import { IconButton, ThemeSwitch } from "@/shared/ui";
 
 import styles from "./AppTopbar.module.css";
 
@@ -19,14 +19,13 @@ export function AppTopbar({ activeText, theme, workspace }: AppTopbarProps): Rea
   return (
     <header className={styles.topbar}>
       <div className={styles.start}>
-        <button
-          aria-label="Open library menu"
+        <IconButton
           className={styles.menu}
+          icon="menu"
+          iconSize={19}
+          label="Open library menu"
           onClick={workspace.openMobileSidebar}
-          type="button"
-        >
-          <Icon name="menu" size={19} />
-        </button>
+        />
         <button
           aria-label="Go to library"
           className={styles.brand}

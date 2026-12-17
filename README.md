@@ -44,6 +44,24 @@ reader, vocabulary, and library features. Application composition lives in
 `src/app/`; its UI shell and route table are grouped under `src/app/shell/` and
 `src/app/routes/`. Reusable storage, hooks, and UI primitives live in `src/shared/`.
 
+## Design foundation
+
+Global semantic colors and shared visual values live in `src/tokens.css`. Light
+and dark palettes are selected through `html[data-theme]`; component-specific
+layout and artwork styles remain in colocated CSS Modules.
+
+Reusable UI primitives live in `src/shared/ui/`:
+
+- `Button` owns primary, secondary, light, and ghost action styles.
+- `IconButton` owns accessible icon-only actions and their compact/outline variants.
+- `Eyebrow` owns section-label typography.
+- `StatusDot` represents Learning and Known states.
+
+Feature-only cards, dialogs, form fields, and illustrations should keep their
+CSS Modules beside the feature. A React primitive should be added only when it
+gives multiple consumers consistent behavior or accessibility, not merely to wrap
+repeated values.
+
 ## CSS Module types
 
 `vite-css-modules` generates typed declarations with source maps before development

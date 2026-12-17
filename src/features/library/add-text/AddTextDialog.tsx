@@ -3,12 +3,11 @@ import { useId } from "react";
 
 import type { SavedTextDraft } from "@/features/reader";
 import { useModalDialog } from "@/shared/hooks";
-import { Icon } from "@/shared/ui";
+import { Eyebrow, IconButton } from "@/shared/ui";
 
 import { AddTextForm } from "./AddTextForm";
 
 import styles from "./AddTextDialog.module.css";
-import typographyStyles from "@/shared/ui/Typography.module.css";
 
 interface AddTextDialogProps {
   onClose: () => void;
@@ -33,12 +32,10 @@ export function AddTextDialog({ onClose, onSave }: AddTextDialogProps): ReactEle
     >
       <header>
         <div>
-          <p className={typographyStyles.eyebrow}>Bring your own French</p>
+          <Eyebrow>Bring your own French</Eyebrow>
           <h2 id={headingId}>Add a text</h2>
         </div>
-        <button aria-label="Close" onClick={closeDialog} type="button">
-          <Icon name="close" size={19} />
-        </button>
+        <IconButton icon="close" iconSize={19} label="Close" onClick={closeDialog} />
       </header>
       <p id={descriptionId}>
         Paste an article, a short story, or anything you would like to read. It stays in this

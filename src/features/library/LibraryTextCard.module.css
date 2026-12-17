@@ -16,14 +16,14 @@
   padding: 22px;
   border: 1px solid var(--border);
   border-top: 4px solid var(--mood-color);
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   flex-direction: column;
   background: var(--surface-raised);
-  box-shadow: 0 1px 0 rgb(31 41 37 / 4%);
+  box-shadow: var(--shadow-xs);
   transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease,
-    transform 150ms ease;
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
 
   &:hover {
     border-color: color-mix(in srgb, var(--mood-color) 60%, var(--border));

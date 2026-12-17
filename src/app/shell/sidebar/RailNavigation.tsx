@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import type { ReaderText } from "@/features/reader";
 import type { VocabularyStore } from "@/features/vocabulary";
-import { Icon } from "@/shared/ui";
+import { Icon, IconButton } from "@/shared/ui";
 
 import styles from "./RailNavigation.module.css";
 
@@ -23,23 +23,21 @@ export function RailNavigation({
 
   return (
     <div className={styles.buttons}>
-      <button
-        aria-label="Library"
+      <IconButton
         aria-current={view === "library" ? "page" : false}
+        icon="library"
+        iconSize={19}
+        label="Library"
         onClick={workspace.openLibrary}
-        type="button"
-      >
-        <Icon name="library" size={19} />
-      </button>
+      />
       {activeText && (
-        <button
-          aria-label="Continue reading"
+        <IconButton
           aria-current={view === "reader" ? "page" : false}
+          icon="book"
+          iconSize={19}
+          label="Continue reading"
           onClick={() => workspace.openText(activeText)}
-          type="button"
-        >
-          <Icon name="book" size={19} />
-        </button>
+        />
       )}
       <button
         aria-label="Vocabulary"
@@ -50,14 +48,13 @@ export function RailNavigation({
         <Icon name="vocabulary" size={19} />
         {wordCount > 0 && <span className={styles.count}>{wordCount}</span>}
       </button>
-      <button
-        aria-label="Add a text"
+      <IconButton
         className={styles.add}
+        icon="plus"
+        iconSize={19}
+        label="Add a text"
         onClick={workspace.openAddText}
-        type="button"
-      >
-        <Icon name="plus" size={19} />
-      </button>
+      />
     </div>
   );
 }
