@@ -27,7 +27,9 @@
     "builtin": true,
   },
   "rules": {
+    // use T[] instead of Array<T> for array types
     "array-type": "error",
+
     "complexity": [
       "warn",
       {
@@ -35,11 +37,16 @@
         "variant": "modified",
       },
     ],
+
     "consistent-generic-constructors": "warn",
+
+    // covered by noImplicitReturns
     "consistent-return": "off",
+
     "consistent-type-assertions": [
       "warn",
       {
+        // prefer a type annotation or `satisfies` over a type assertion for object and array literals
         "arrayLiteralTypeAssertions": "never",
         "objectLiteralTypeAssertions": "never",
       },
@@ -69,27 +76,79 @@
         "allowTypedFunctionExpressions": true,
       },
     ],
-    "explicit-length-check": "off",
+
+    // nothing to forbid
+    "forbid-component-props": "allow",
+    "forbid-dom-props": "allow",
+    "forbid-elements": "allow",
+
     "grouped-accessor-pairs": "warn",
+
+    "import/consistent-type-specifier-style": ["warn", "prefer-top-level-if-only-type-imports"],
+    "import/first": "error",
+    "import/max-dependencies": [
+      "warn",
+      {
+        "max": 15,
+        "ignoreTypeImports": true,
+      },
+    ],
+    "import/newline-after-import": "error",
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css"],
+      },
+    ],
+
+    // using jsdoc, but not strictly, due to TS
+    "jsdoc/require-param": "off",
+    "jsdoc/require-param-type": "off",
+    "jsdoc/require-returns-type": "off",
+    "jsdoc/require-returns": "off",
+
+    "jsx-filename-extension": [
+      "warn",
+      {
+        "extensions": [".tsx"],
+      },
+    ],
+    "jsx-fragments": "warn",
+
+    // enable this if/when implementing i18n
+    "jsx-no-literals": "off",
+
+    "jsx-pascal-case": "warn",
     "logical-assignment-operators": "warn",
-    "no-array-callback-reference": "off",
+
+    // not a problem with good type-checking
+    "no-array-callback-reference": "allow",
+
     "no-array-method-this-argument": "warn",
+
+    // fine in modern environments
+    "no-async-await": "allow",
+
+    "no-confusing-void-expression": [
+      "warn",
+      {
+        "ignoreArrowShorthand": true,
+      },
+    ],
+
+    // no need to abstract console at the moment
     "no-console": [
       "warn",
       {
         "allow": ["info", "warn", "error"],
       },
     ],
-    "no-optional-chaining": "off",
-    "typescript/no-confusing-void-expression": [
-      "warn",
-      {
-        "ignoreArrowShorthand": true,
-      },
-    ],
-    "no-floating-promises": "off",
+
     "no-inferrable-types": "warn",
-    "no-inline-comments": "off",
+
+    // handy in some cases
+    "no-inline-comments": "allow",
+
     "no-invalid-void-type": [
       "warn",
       {
@@ -97,17 +156,42 @@
         "allowInGenericTypeArguments": true,
       },
     ],
+
+    // fine in modern environments
+    "no-optional-chaining": "allow",
+
+    // not a problem when using semi
+    "no-plusplus": "allow",
+
+    // nothing to restrict
+    "no-restricted-imports": "off",
+    "no-restricted-properties": "off",
+    "no-restricted-types": "off",
+
+    // fine in modern environments
+    "no-rest-spread-properties": "allow",
+
     "no-unnecessary-condition": "error",
+
     "no-var": "error",
+
+    // useful for voiding promises
+    "no-void": "off",
+
+    // prefer shorthand where possible
     "object-shorthand": "warn",
     "operator-assignment": "warn",
+
+    // use const as default, let if necessary
     "prefer-const": [
       "error",
       {
+        // only require if all should be const
         "destructuring": "all",
         "ignoreReadBeforeAssign": false,
       },
     ],
+
     "prefer-destructuring": [
       "warn",
       {
@@ -126,8 +210,10 @@
     "prefer-object-from-entries": "warn",
     "prefer-optional-catch-binding": "warn",
     "prefer-readonly": "warn",
-    // would if it were only arrays
+
+    // would enable if it could be applied only for arrays
     "prefer-readonly-parameter-types": "off",
+
     "prefer-reduce-type-parameter": "warn",
     "prefer-return-this-type": "warn",
     "prefer-rest-params": "warn",
@@ -135,9 +221,18 @@
     "prefer-structured-clone": "warn",
     "prefer-template": "warn",
     "prefer-ternary": ["warn", "only-single-line"],
-    "vitest/require-test-timeout": "off",
+
+    "promise/avoid-new": "warn",
+
+    "react-in-jsx-scope": "off",
+    "react/self-closing-comp": "warn",
+
+    // only for tests that are expected to time out
+    "require-test-timeout": "off",
+
+    // truthy/falsy concept is a quite handy feature in JavaScript
     "strict-boolean-expressions": "off",
-    "strict-void-return": "off",
+
     "switch-exhaustiveness-check": [
       "warn",
       {
@@ -145,28 +240,7 @@
         "considerDefaultExhaustiveForUnions": true,
       },
     ],
-    "import/consistent-type-specifier-style": ["warn", "prefer-top-level-if-only-type-imports"],
-    "import/first": "error",
-    "import/max-dependencies": [
-      "warn",
-      {
-        "max": 15,
-        "ignoreTypeImports": true,
-      },
-    ],
-    "import/newline-after-import": "error",
-    "import/no-unassigned-import": [
-      "warn",
-      {
-        "allow": ["**/*.css"],
-      },
-    ],
-    "jsdoc/require-param": "off",
-    "jsdoc/require-param-type": "off",
-    "jsdoc/require-returns-type": "off",
-    "jsdoc/require-returns": "off",
-    "promise/always-return": "off",
-    "promise/avoid-new": "warn",
+
     "react/function-component-definition": [
       "warn",
       {
@@ -174,17 +248,6 @@
         "unnamedComponents": "arrow-function",
       },
     ],
-    "react/jsx-filename-extension": [
-      "warn",
-      {
-        "extensions": [".jsx", ".tsx"],
-      },
-    ],
-    "react/jsx-fragments": "warn",
-    "react/jsx-no-literals": "off",
-    "react/jsx-pascal-case": "warn",
-    "react/react-in-jsx-scope": "off",
-    "react/self-closing-comp": "warn",
   },
   "overrides": [
     {
@@ -214,22 +277,25 @@
     {
       "files": ["**/*.test.ts", "**/*.test.tsx"],
       "rules": {
-        "no-new": "off",
-        "no-useless-constructor": "off",
-        "max-classes-per-file": "off",
-        "import/max-dependencies": "off",
         "explicit-function-return-type": "off",
+        "import/max-dependencies": "off",
+        "max-classes-per-file": "off",
+        "max-lines-per-function": "off",
+        "non-nullable-type-assertion-style": "off",
         "no-explicit-any": "off",
         "no-extraneous-class": "off",
+        "no-multi-comp": "off",
+        "no-new": "off",
         "no-non-null-assertion": "off",
         "no-unsafe-argument": "off",
         "no-unsafe-member-access": "off",
         "no-unsafe-return": "off",
         "no-unsafe-type-assertion": "off",
-        "non-nullable-type-assertion-style": "off",
+        "no-useless-constructor": "off",
+        "require-mock-type-parameters": "off",
+        "strict-void-return": "off",
         "unbound-method": "off",
         "vitest/no-conditional-in-test": "off",
-        "vitest/require-mock-type-parameters": "off",
       },
     },
   ],
