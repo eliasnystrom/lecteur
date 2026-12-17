@@ -1,0 +1,39 @@
+.empty {
+  display: flex;
+  min-height: 310px;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  margin-top: 18px;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+  text-align: center;
+
+  > .icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    place-items: center;
+    border-radius: 18px;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  h2 {
+    margin: 20px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  > p {
+    max-width: 430px;
+    margin: 10px 0 20px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+}
