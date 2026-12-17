@@ -1,7 +1,6 @@
-import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
-
 import type { AppStorage } from "@/shared/storage";
 import type { ResolvedTheme, ThemePreference } from "@/shared/types";
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
 
 const DARK_COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -16,7 +15,7 @@ function readSystemPrefersDark(): boolean {
 
 function subscribeToSystemTheme(onStoreChange: () => void): () => void {
   if (!hasSystemThemeSupport()) {
-    return () => null;
+    return () => {/* no-op */};
   }
 
   const mediaQuery = window.matchMedia(DARK_COLOR_SCHEME_QUERY);

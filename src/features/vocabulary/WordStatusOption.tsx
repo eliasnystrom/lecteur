@@ -15,12 +15,12 @@ interface WordStatusOptionProps {
 
 const OPTION_COPY = {
   known: {
-    className: styles.known,
+    className: styles.known ?? '',
     description: "I understand it",
     label: "Known",
   },
   learning: {
-    className: styles.learning,
+    className: styles.learning ?? '',
     description: "Keep it in view",
     label: "Learning",
   },
