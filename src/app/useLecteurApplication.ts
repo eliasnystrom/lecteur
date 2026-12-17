@@ -14,6 +14,7 @@ import {
 } from "@/features/vocabulary";
 import { useTheme, type ThemeModel } from "@/shared/hooks";
 import type { AppStorage } from "@/shared/storage";
+
 import { useAppWorkspace, type AppWorkspaceModel } from "./useAppWorkspace";
 
 const dictionary = loadDictionary();

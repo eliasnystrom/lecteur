@@ -1,9 +1,11 @@
-import { createAppStorage, type AppStorage, type StorageBackend } from "@/shared/storage";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
+
+import { createAppStorage, type AppStorage, type StorageBackend } from "@/shared/storage";
+
 import { App } from "./App";
 
 interface RenderAppOptions {

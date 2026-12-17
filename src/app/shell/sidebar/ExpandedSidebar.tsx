@@ -1,12 +1,15 @@
+import type { ReactElement } from "react";
+
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import type { ReaderText, ReaderTextsModel } from "@/features/reader";
 import type { VocabularyStore } from "@/features/vocabulary";
 import { Icon } from "@/shared/ui";
-import type { ReactElement } from "react";
-import styles from "./ExpandedSidebar.module.css";
+
 import { Navigation } from "./Navigation";
 import { TextList } from "./TextList";
 import { VocabularyProgress } from "./VocabularyProgress";
+
+import styles from "./ExpandedSidebar.module.css";
 
 interface ExpandedSidebarProps {
   activeText: ReaderText | null;

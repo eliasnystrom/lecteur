@@ -1,5 +1,7 @@
-import type { AppStorage } from "@/shared/storage";
 import { useEffect, useState } from "react";
+
+import type { AppStorage } from "@/shared/storage";
+
 import { SAMPLE_TEXTS } from "./data";
 import type { ReaderText, SavedTextDraft } from "./types";
 import { createCustomText } from "./utils";

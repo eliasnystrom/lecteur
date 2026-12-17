@@ -1,5 +1,7 @@
-import type { WordDefinition } from "@/features/dictionary";
 import type { ReactElement } from "react";
+
+import type { WordDefinition } from "@/features/dictionary";
+
 import styles from "./WordTranslation.module.css";
 
 interface WordTranslationProps {

@@ -1,3 +1,6 @@
+import { useCallback, useEffect, useReducer, type Dispatch } from "react";
+import { useMatch, useNavigate } from "react-router-dom";
+
 import {
   useSelectedWord,
   type ReaderText,
@@ -6,8 +9,7 @@ import {
   type TextSize,
   type WorkspaceView,
 } from "@/features/reader";
-import { useCallback, useEffect, useReducer, type Dispatch } from "react";
-import { useMatch, useNavigate } from "react-router-dom";
+
 import { APP_ROUTES, readerRoute } from "./routes/routes";
 
 interface AppWorkspaceReducerState {

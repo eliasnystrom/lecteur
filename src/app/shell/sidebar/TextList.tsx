@@ -1,7 +1,9 @@
+import type { ReactElement } from "react";
+
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import type { ReaderTextsModel } from "@/features/reader";
 import { Icon } from "@/shared/ui";
-import type { ReactElement } from "react";
+
 import styles from "./TextList.module.css";
 
 interface TextListProps {

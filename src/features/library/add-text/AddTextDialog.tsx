@@ -1,10 +1,13 @@
+import type { ReactElement } from "react";
+
 import type { SavedTextDraft } from "@/features/reader";
 import { useModalDialog } from "@/shared/hooks";
 import { Icon } from "@/shared/ui";
-import typographyStyles from "@/shared/ui/Typography.module.css";
-import type { ReactElement } from "react";
-import styles from "./AddTextDialog.module.css";
+
 import { AddTextForm } from "./AddTextForm";
+
+import styles from "./AddTextDialog.module.css";
+import typographyStyles from "@/shared/ui/Typography.module.css";
 
 interface AddTextDialogProps {
   onClose: () => void;

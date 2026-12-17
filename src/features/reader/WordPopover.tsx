@@ -1,11 +1,14 @@
+import type { ReactElement } from "react";
+
 import type { WordDefinition } from "@/features/dictionary";
 import type { LearningStatus } from "@/features/vocabulary";
 import { WordStatusSection } from "@/features/vocabulary";
 import { Icon } from "@/shared/ui";
-import type { ReactElement } from "react";
+
 import type { SelectedWord } from "./types";
-import styles from "./WordPopover.module.css";
 import { WordTranslation } from "./WordTranslation";
+
+import styles from "./WordPopover.module.css";
 
 interface WordPopoverProps {
   definition: WordDefinition | null;

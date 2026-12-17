@@ -1,7 +1,9 @@
-import accessibilityStyles from "@/shared/ui/Accessibility.module.css";
 import type { ReactElement } from "react";
+
 import type { LearningStatus, VocabularyFilter } from "./types";
+
 import styles from "./VocabularyTabs.module.css";
+import accessibilityStyles from "@/shared/ui/Accessibility.module.css";
 
 type VocabularyEntry = [string, LearningStatus];
 

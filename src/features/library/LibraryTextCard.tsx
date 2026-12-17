@@ -1,7 +1,9 @@
-import { READER_TEXT_MOODS, readingTime, type ReaderText } from "@/features/reader";
-import { Icon } from "@/shared/ui";
 import { clsx } from "clsx";
 import type { ReactElement } from "react";
+
+import { READER_TEXT_MOODS, readingTime, type ReaderText } from "@/features/reader";
+import { Icon } from "@/shared/ui";
+
 import styles from "./LibraryTextCard.module.css";
 
 const MOOD_CLASSES: Record<ReaderText["mood"], string> = {

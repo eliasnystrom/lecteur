@@ -1,6 +1,8 @@
+import { useEffect, useState } from "react";
+
 import { normalizeWord } from "@/features/tokenizer";
 import type { AppStorage } from "@/shared/storage";
-import { useEffect, useState } from "react";
+
 import type { LearningStatus, WordStatuses } from "./types";
 
 export interface VocabularyStore {

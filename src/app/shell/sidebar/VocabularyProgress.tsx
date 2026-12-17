@@ -1,7 +1,8 @@
-import legendStyles from "@/shared/ui/StatusLegend.module.css";
 import { clsx } from "clsx";
 import type { ReactElement } from "react";
+
 import styles from "./VocabularyProgress.module.css";
+import legendStyles from "@/shared/ui/StatusLegend.module.css";
 
 interface VocabularyProgressProps {
   knownCount: number;

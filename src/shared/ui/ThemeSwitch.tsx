@@ -1,7 +1,10 @@
-import type { IconName, ThemePreference } from "@/shared/types";
 import type { ReactElement } from "react";
-import accessibilityStyles from "./Accessibility.module.css";
+
+import type { IconName, ThemePreference } from "@/shared/types";
+
 import { Icon } from "./Icon";
+
+import accessibilityStyles from "./Accessibility.module.css";
 import styles from "./ThemeSwitch.module.css";
 
 interface ThemeOption {

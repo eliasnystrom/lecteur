@@ -1,9 +1,11 @@
+import type { ReactElement } from "react";
+
 import type { ReaderText } from "@/features/reader";
 import { Icon } from "@/shared/ui";
+
+import styles from "./VocabularyHeader.module.css";
 import buttonStyles from "@/shared/ui/Button.module.css";
 import typographyStyles from "@/shared/ui/Typography.module.css";
-import type { ReactElement } from "react";
-import styles from "./VocabularyHeader.module.css";
 
 interface VocabularyHeaderProps {
   onOpenText: (text: ReaderText) => void;

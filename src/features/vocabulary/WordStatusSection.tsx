@@ -1,8 +1,10 @@
-import typographyStyles from "@/shared/ui/Typography.module.css";
 import type { ReactElement } from "react";
+
 import type { LearningStatus } from "./types";
 import { WordStatusChoices } from "./WordStatusChoices";
+
 import styles from "./WordStatusSection.module.css";
+import typographyStyles from "@/shared/ui/Typography.module.css";
 
 interface WordStatusSectionProps {
   onSetStatus: (status: LearningStatus | null) => void;

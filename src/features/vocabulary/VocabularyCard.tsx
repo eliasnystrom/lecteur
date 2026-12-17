@@ -1,7 +1,10 @@
+import type { ReactElement } from "react";
+
 import { loadDictionary, lookup } from "@/features/dictionary";
 import { Icon } from "@/shared/ui";
-import type { ReactElement } from "react";
+
 import type { LearningStatus } from "./types";
+
 import styles from "./VocabularyCard.module.css";
 
 interface VocabularyCardProps {

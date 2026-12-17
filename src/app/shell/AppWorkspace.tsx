@@ -1,11 +1,14 @@
+import type { ReactElement } from "react";
+
 import { AppRoutes } from "@/app/routes/AppRoutes";
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import type { WordDefinition } from "@/features/dictionary";
 import { WordPopover, type ReaderText, type ReaderTextsModel } from "@/features/reader";
 import type { LearningStatus, VocabularyStore } from "@/features/vocabulary";
-import type { ReactElement } from "react";
-import styles from "./AppWorkspace.module.css";
+
 import { Sidebar } from "./sidebar/Sidebar";
+
+import styles from "./AppWorkspace.module.css";
 
 interface AppWorkspaceProps {
   activeText: ReaderText | null;

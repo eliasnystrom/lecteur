@@ -1,7 +1,9 @@
-import { Reader, type ReaderText, type SelectedWord, type TextSize } from "@/features/reader";
-import type { WordStatuses } from "@/features/vocabulary";
 import type { ReactElement } from "react";
 import { Navigate } from "react-router-dom";
+
+import { Reader, type ReaderText, type SelectedWord, type TextSize } from "@/features/reader";
+import type { WordStatuses } from "@/features/vocabulary";
+
 import { APP_ROUTES } from "./routes";
 
 interface ReaderRouteProps {

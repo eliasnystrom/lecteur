@@ -1,9 +1,12 @@
-import type { WordStatuses } from "@/features/vocabulary";
 import type { ReactElement } from "react";
-import styles from "./ReaderTextContent.module.css";
+
+import type { WordStatuses } from "@/features/vocabulary";
+
 import { ReaderParagraph } from "./ReaderParagraph";
 import type { ReaderText, SelectedWord, TextSize } from "./types";
 import { getReaderParagraphs } from "./utils";
+
+import styles from "./ReaderTextContent.module.css";
 
 interface ReaderTextContentProps {
   onSelectWord: (selection: SelectedWord) => void;

@@ -1,10 +1,12 @@
+import type { ReactElement } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import { LibraryPage } from "@/features/library";
 import type { ReaderText, ReaderTextsModel } from "@/features/reader";
 import type { VocabularyStore } from "@/features/vocabulary";
 import { VocabularyList } from "@/features/vocabulary";
-import type { ReactElement } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+
 import { ReaderRoute } from "./ReaderRoute";
 import { APP_ROUTES } from "./routes";
 
