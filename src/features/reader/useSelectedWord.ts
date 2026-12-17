@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+
 import type { SelectedWord } from "./types";
 
 export interface SelectedWordModel {
@@ -15,7 +16,7 @@ export function useSelectedWord(): SelectedWordModel {
   }, []);
 
   const selectWord = useCallback((selection: SelectedWord) => {
-    setSelectedWord((current) => {
+    setSelectedWord(current => {
       const isSelected = current?.tokenId === selection.tokenId;
       return isSelected ? null : selection;
     });

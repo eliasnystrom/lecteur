@@ -39,9 +39,10 @@ to `<App storage={...} />`.
 
 ## Source structure
 
-Domain behavior lives under `src/features/` in the tokenizer, dictionary, reader,
-vocabulary, and speech features. Application composition lives in `src/app/`, while
-reusable storage, hooks, and UI primitives live in `src/shared/`.
+Domain behavior and feature-specific UI live under `src/features/`, including the
+reader, vocabulary, and library features. Application composition lives in
+`src/app/`; its UI shell and route table are grouped under `src/app/shell/` and
+`src/app/routes/`. Reusable storage, hooks, and UI primitives live in `src/shared/`.
 
 ## CSS Module types
 

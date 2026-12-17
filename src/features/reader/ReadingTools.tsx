@@ -1,7 +1,10 @@
-import { Icon } from "@/shared/ui";
 import type { ReactElement } from "react";
-import styles from "./ReadingTools.module.css";
+
+import { Icon } from "@/shared/ui";
+
 import type { TextSize } from "./types";
+
+import styles from "./ReadingTools.module.css";
 
 interface ReadingToolsProps {
   focusMode: boolean;

@@ -1,12 +1,15 @@
+import type { ReactElement } from "react";
+
 import {
   normalizeWord,
   tokenizeParagraph,
   type ReaderParagraph as ReaderParagraphModel,
 } from "@/features/tokenizer";
 import type { WordStatuses } from "@/features/vocabulary";
-import type { ReactElement } from "react";
-import styles from "./ReaderParagraph.module.css";
+
 import type { SelectedWord } from "./types";
+
+import styles from "./ReaderParagraph.module.css";
 
 interface ReaderParagraphProps {
   onSelectWord: (selection: SelectedWord) => void;
@@ -23,7 +26,7 @@ export function ReaderParagraph({
 }: ReaderParagraphProps): ReactElement {
   return (
     <p>
-      {tokenizeParagraph(paragraph).map((token) => {
+      {tokenizeParagraph(paragraph).map(token => {
         if (!token.isWord) {
           return token.value;
         }

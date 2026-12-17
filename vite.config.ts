@@ -1,5 +1,6 @@
-import react from "@vitejs/plugin-react";
 import { fileURLToPath, URL } from "node:url";
+
+import react from "@vitejs/plugin-react";
 import { patchCssModules } from "vite-css-modules";
 import { defineConfig } from "vitest/config";
 

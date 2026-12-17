@@ -1,7 +1,9 @@
 import type { ReactElement } from "react";
+
 import type { LearningStatus } from "./types";
-import styles from "./WordStatusChoices.module.css";
 import { WordStatusOption } from "./WordStatusOption";
+
+import styles from "./WordStatusChoices.module.css";
 
 interface WordStatusChoicesProps {
   onSetStatus: (status: LearningStatus | null) => void;

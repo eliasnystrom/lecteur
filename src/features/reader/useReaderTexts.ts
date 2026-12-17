@@ -1,5 +1,7 @@
-import type { AppStorage } from "@/shared/storage";
 import { useEffect, useState } from "react";
+
+import type { AppStorage } from "@/shared/storage";
+
 import { SAMPLE_TEXTS } from "./data";
 import type { ReaderText, SavedTextDraft } from "./types";
 import { createCustomText } from "./utils";
@@ -18,7 +20,7 @@ export function useReaderTexts(storage: AppStorage): ReaderTextsModel {
 
   function addText(draft: SavedTextDraft): ReaderText {
     const text = createCustomText(draft);
-    setCustomTexts((current) => current.with(0, text));
+    setCustomTexts(current => current.with(0, text));
     return text;
   }
 

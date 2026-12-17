@@ -1,7 +1,9 @@
-import type { AppStorage } from "@/shared/storage";
-import type { ThemePreference } from "@/shared/types";
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import type { AppStorage } from "@/shared/storage";
+import type { ThemePreference } from "@/shared/types";
+
 import { useTheme } from "./useTheme";
 
 const DARK_COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)";
@@ -35,7 +37,7 @@ function installSystemTheme(initiallyDark: boolean): {
     configurable: true,
     get: () => isDark,
   });
-  vi.spyOn(window, "matchMedia").mockImplementation((query) => {
+  vi.spyOn(window, "matchMedia").mockImplementation(query => {
     expect(query).toBe(DARK_COLOR_SCHEME_QUERY);
     return mediaQuery;
   });

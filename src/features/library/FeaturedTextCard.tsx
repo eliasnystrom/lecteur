@@ -1,9 +1,11 @@
-import { readingTime, type ReaderText } from "@/features/reader";
-import { Icon } from "@/shared/ui";
-import buttonStyles from "@/shared/ui/Button.module.css";
 import { clsx } from "clsx";
 import type { ReactElement } from "react";
+
+import { readingTime, type ReaderText } from "@/features/reader";
+import { Icon } from "@/shared/ui";
+
 import styles from "./FeaturedTextCard.module.css";
+import buttonStyles from "@/shared/ui/Button.module.css";
 
 interface FeaturedTextCardProps {
   onSelect: (text: ReaderText) => void;

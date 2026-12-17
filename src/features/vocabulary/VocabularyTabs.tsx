@@ -1,7 +1,9 @@
-import accessibilityStyles from "@/shared/ui/Accessibility.module.css";
 import type { ReactElement } from "react";
+
 import type { LearningStatus, VocabularyFilter } from "./types";
+
 import styles from "./VocabularyTabs.module.css";
+import accessibilityStyles from "@/shared/ui/Accessibility.module.css";
 
 type VocabularyEntry = [string, LearningStatus];
 
@@ -21,7 +23,7 @@ export function VocabularyTabs({ filter, onChange, words }: VocabularyTabsProps)
   return (
     <fieldset className={styles.tabs}>
       <legend className={accessibilityStyles.visuallyHidden}>Vocabulary filter</legend>
-      {FILTERS.map((option) => (
+      {FILTERS.map(option => (
         <button
           aria-pressed={filter === option.value}
           key={option.value}

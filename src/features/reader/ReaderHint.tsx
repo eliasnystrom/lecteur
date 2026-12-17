@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+
 import styles from "./ReaderHint.module.css";
 
 export function ReaderHint(): ReactElement {

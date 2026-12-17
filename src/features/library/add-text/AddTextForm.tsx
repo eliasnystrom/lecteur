@@ -1,9 +1,12 @@
+import { useState, type ReactElement, type SyntheticEvent } from "react";
+
 import type { SavedTextDraft } from "@/features/reader";
 import { Icon } from "@/shared/ui";
-import buttonStyles from "@/shared/ui/Button.module.css";
-import { useState, type ReactElement, type SyntheticEvent } from "react";
+
 import { AddTextFields } from "./AddTextFields";
+
 import styles from "./AddTextForm.module.css";
+import buttonStyles from "@/shared/ui/Button.module.css";
 
 interface AddTextFormProps {
   onClose: () => void;

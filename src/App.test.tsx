@@ -1,9 +1,11 @@
-import { createAppStorage, type AppStorage, type StorageBackend } from "@/shared/storage";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it } from "vitest";
+
+import { createAppStorage, type AppStorage, type StorageBackend } from "@/shared/storage";
+
 import { App } from "./App";
 
 interface RenderAppOptions {
@@ -121,7 +123,7 @@ describe("App storage", () => {
     const user = userEvent.setup();
     const values = new Map<string, string>([["lecteur:theme", JSON.stringify("dark")]]);
     const backend: StorageBackend = {
-      getItem: (key) => values.get(key) ?? null,
+      getItem: key => values.get(key) ?? null,
       setItem: (key, value) => values.set(key, value),
     };
 

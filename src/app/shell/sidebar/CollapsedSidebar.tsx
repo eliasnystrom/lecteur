@@ -1,10 +1,13 @@
+import type { ReactElement } from "react";
+
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import type { ReaderText } from "@/features/reader";
 import type { VocabularyStore } from "@/features/vocabulary";
 import { Icon } from "@/shared/ui";
-import type { ReactElement } from "react";
-import styles from "./CollapsedSidebar.module.css";
+
 import { RailNavigation } from "./RailNavigation";
+
+import styles from "./CollapsedSidebar.module.css";
 
 interface CollapsedSidebarProps {
   activeText: ReaderText | null;

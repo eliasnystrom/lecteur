@@ -1,7 +1,10 @@
-import { Icon } from "@/shared/ui";
 import { clsx } from "clsx";
 import type { ReactElement } from "react";
+
+import { Icon } from "@/shared/ui";
+
 import type { LearningStatus } from "./types";
+
 import styles from "./WordStatusOption.module.css";
 
 interface WordStatusOptionProps {

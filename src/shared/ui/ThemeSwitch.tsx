@@ -1,7 +1,10 @@
-import type { IconName, ThemePreference } from "@/shared/types";
 import type { ReactElement } from "react";
-import accessibilityStyles from "./Accessibility.module.css";
+
+import type { IconName, ThemePreference } from "@/shared/types";
+
 import { Icon } from "./Icon";
+
+import accessibilityStyles from "./Accessibility.module.css";
 import styles from "./ThemeSwitch.module.css";
 
 interface ThemeOption {
@@ -25,7 +28,7 @@ export function ThemeSwitch({ preference, setPreference }: ThemeSwitchProps): Re
   return (
     <fieldset className={styles.switch}>
       <legend className={accessibilityStyles.visuallyHidden}>Color theme</legend>
-      {THEME_OPTIONS.map((option) => (
+      {THEME_OPTIONS.map(option => (
         <button
           aria-label={`${option.label} theme`}
           aria-pressed={preference === option.value}

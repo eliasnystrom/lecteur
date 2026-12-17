@@ -1,9 +1,12 @@
+import type { ReactElement } from "react";
+
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import type { ReaderText, ReaderTextsModel } from "@/features/reader";
 import type { VocabularyStore } from "@/features/vocabulary";
-import type { ReactElement } from "react";
+
 import { CollapsedSidebar } from "./CollapsedSidebar";
 import { ExpandedSidebar } from "./ExpandedSidebar";
+
 import styles from "./Sidebar.module.css";
 
 interface SidebarProps {

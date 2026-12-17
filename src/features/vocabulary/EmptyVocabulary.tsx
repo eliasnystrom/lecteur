@@ -1,8 +1,10 @@
+import type { ReactElement } from "react";
+
 import type { ReaderText } from "@/features/reader";
 import { Icon } from "@/shared/ui";
-import buttonStyles from "@/shared/ui/Button.module.css";
-import type { ReactElement } from "react";
+
 import styles from "./EmptyVocabulary.module.css";
+import buttonStyles from "@/shared/ui/Button.module.css";
 
 interface EmptyVocabularyProps {
   hasWords: boolean;

@@ -1,9 +1,12 @@
-import type { WordStatuses } from "@/features/vocabulary";
 import type { ReactElement } from "react";
-import styles from "./ReaderTextContent.module.css";
+
+import type { WordStatuses } from "@/features/vocabulary";
+
 import { ReaderParagraph } from "./ReaderParagraph";
 import type { ReaderText, SelectedWord, TextSize } from "./types";
 import { getReaderParagraphs } from "./utils";
+
+import styles from "./ReaderTextContent.module.css";
 
 interface ReaderTextContentProps {
   onSelectWord: (selection: SelectedWord) => void;
@@ -22,7 +25,7 @@ export function ReaderTextContent({
 }: ReaderTextContentProps): ReactElement {
   return (
     <div aria-label="French reading text" className={styles.text} data-size={textSize}>
-      {getReaderParagraphs(text).map((paragraph) => (
+      {getReaderParagraphs(text).map(paragraph => (
         <ReaderParagraph
           key={paragraph.id}
           onSelectWord={onSelectWord}

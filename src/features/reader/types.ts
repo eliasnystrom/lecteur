@@ -11,7 +11,7 @@ export const READER_TEXT_MOODS = {
 export type ReaderTextMood = (typeof READER_TEXT_MOODS)[keyof typeof READER_TEXT_MOODS];
 
 export function isReaderTextMood(value: unknown): value is ReaderTextMood {
-  return Object.values(READER_TEXT_MOODS).some((mood) => mood === value);
+  return Object.values(READER_TEXT_MOODS).some(mood => mood === value);
 }
 
 export interface ReaderText {

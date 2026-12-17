@@ -1,10 +1,12 @@
-import styles from "@/App.module.css";
+import type { ReactElement } from "react";
+
 import { AppTopbar } from "@/app/shell/AppTopbar";
 import { AppWorkspace } from "@/app/shell/AppWorkspace";
 import { useLecteurApplication } from "@/app/useLecteurApplication";
 import { AddTextDialog } from "@/features/library";
 import { browserAppStorage, type AppStorage } from "@/shared/storage";
-import type { ReactElement } from "react";
+
+import styles from "@/App.module.css";
 
 interface AppProps {
   storage?: AppStorage;

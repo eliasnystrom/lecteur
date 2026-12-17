@@ -1,11 +1,14 @@
+import type { ReactElement } from "react";
+
 import { SAMPLE_TEXTS, type ReaderText } from "@/features/reader";
 import { Icon } from "@/shared/ui";
+
+import { FeaturedTextCard } from "./FeaturedTextCard";
+import { LibraryTextCard } from "./LibraryTextCard";
+
+import styles from "./LibraryPage.module.css";
 import buttonStyles from "@/shared/ui/Button.module.css";
 import typographyStyles from "@/shared/ui/Typography.module.css";
-import type { ReactElement } from "react";
-import { FeaturedTextCard } from "./FeaturedTextCard";
-import styles from "./LibraryPage.module.css";
-import { LibraryTextCard } from "./LibraryTextCard";
 
 interface LibraryPageProps {
   onAddText: () => void;
@@ -41,7 +44,7 @@ export function LibraryPage({ onAddText, onOpenText, texts }: LibraryPageProps):
           <span>{texts.length} texts</span>
         </div>
         <div className={styles.grid}>
-          {texts.map((text) => (
+          {texts.map(text => (
             <LibraryTextCard key={text.id} onSelect={onOpenText} text={text} />
           ))}
         </div>

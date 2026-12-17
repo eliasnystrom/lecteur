@@ -1,4 +1,5 @@
 import { countWords, type ReaderParagraph } from "@/features/tokenizer";
+
 import { READER_TEXT_MOODS, type ReaderText, type SavedTextDraft } from "./types";
 
 function hashText(value: string): number {
@@ -22,7 +23,7 @@ export function readingTime(text: ReaderText): number {
 export function getReaderParagraphs(text: ReaderText): ReaderParagraph[] {
   const occurrences = new Map<string, number>();
 
-  return text.paragraphs.map((content) => {
+  return text.paragraphs.map(content => {
     const occurrence = (occurrences.get(content) ?? 0) + 1;
     occurrences.set(content, occurrence);
 
@@ -36,7 +37,7 @@ export function getReaderParagraphs(text: ReaderText): ReaderParagraph[] {
 export function createCustomText(draft: SavedTextDraft): ReaderText {
   const paragraphs = draft.content
     .split(/\n\s*\n/u)
-    .map((paragraph) => paragraph.trim())
+    .map(paragraph => paragraph.trim())
     .filter(Boolean);
   const [firstParagraph = draft.content] = paragraphs;
   const description =

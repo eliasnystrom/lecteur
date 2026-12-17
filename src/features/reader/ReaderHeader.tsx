@@ -1,7 +1,9 @@
 import type { ReactElement } from "react";
-import styles from "./ReaderHeader.module.css";
+
 import type { ReaderText } from "./types";
 import { readingTime, wordCount } from "./utils";
+
+import styles from "./ReaderHeader.module.css";
 
 interface ReaderHeaderProps {
   text: ReaderText;

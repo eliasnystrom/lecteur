@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+
 import styles from "./AddTextFields.module.css";
 
 interface AddTextFieldsProps {
@@ -19,7 +20,7 @@ export function AddTextFields({
       <label htmlFor="text-title">Title</label>
       <input
         id="text-title"
-        onChange={(event) => onTitleChange(event.target.value)}
+        onChange={event => onTitleChange(event.target.value)}
         placeholder="A name for this text"
         required
         type="text"
@@ -29,7 +30,7 @@ export function AddTextFields({
       <textarea
         id="text-content"
         minLength={40}
-        onChange={(event) => onContentChange(event.target.value)}
+        onChange={event => onContentChange(event.target.value)}
         placeholder="Collez votre texte ici…"
         required
         rows={10}

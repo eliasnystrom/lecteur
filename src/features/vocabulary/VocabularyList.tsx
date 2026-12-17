@@ -1,11 +1,14 @@
-import type { ReaderText } from "@/features/reader";
 import { useState, type ReactElement } from "react";
+
+import type { ReaderText } from "@/features/reader";
+
 import { EmptyVocabulary } from "./EmptyVocabulary";
 import type { LearningStatus, VocabularyFilter, WordStatuses } from "./types";
 import { VocabularyCard } from "./VocabularyCard";
 import { VocabularyHeader } from "./VocabularyHeader";
-import styles from "./VocabularyList.module.css";
 import { VocabularyTabs } from "./VocabularyTabs";
+
+import styles from "./VocabularyList.module.css";
 
 interface VocabularyListProps {
   activeText: ReaderText | null;

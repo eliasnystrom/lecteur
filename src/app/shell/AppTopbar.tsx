@@ -1,8 +1,10 @@
+import type { ReactElement } from "react";
+
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import { ReadingTools, type ReaderText } from "@/features/reader";
 import type { ThemeModel } from "@/shared/hooks";
 import { Icon, ThemeSwitch } from "@/shared/ui";
-import type { ReactElement } from "react";
+
 import styles from "./AppTopbar.module.css";
 
 interface AppTopbarProps {

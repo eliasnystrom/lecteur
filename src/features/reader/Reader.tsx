@@ -1,12 +1,15 @@
+import type { ReactElement } from "react";
+
 import type { WordStatuses } from "@/features/vocabulary";
 import { Icon } from "@/shared/ui";
-import type { ReactElement } from "react";
-import styles from "./Reader.module.css";
+
 import { ReaderFooter } from "./ReaderFooter";
 import { ReaderHeader } from "./ReaderHeader";
 import { ReaderHint } from "./ReaderHint";
 import { ReaderTextContent } from "./ReaderTextContent";
 import type { ReaderText, SelectedWord, TextSize } from "./types";
+
+import styles from "./Reader.module.css";
 
 interface ReaderProps {
   onOpenLibrary: () => void;

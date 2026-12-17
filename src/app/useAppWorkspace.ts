@@ -1,3 +1,6 @@
+import { useCallback, useEffect, useReducer, type Dispatch } from "react";
+import { useMatch, useNavigate } from "react-router-dom";
+
 import {
   useSelectedWord,
   type ReaderText,
@@ -6,8 +9,7 @@ import {
   type TextSize,
   type WorkspaceView,
 } from "@/features/reader";
-import { useCallback, useEffect, useReducer, type Dispatch } from "react";
-import { useMatch, useNavigate } from "react-router-dom";
+
 import { APP_ROUTES, readerRoute } from "./routes/routes";
 
 interface AppWorkspaceReducerState {
@@ -167,7 +169,7 @@ function createAppWorkspaceModel(
     closeAddText: () => dispatch({ type: "close-add-text" }),
     closeMobileSidebar: () => dispatch({ type: "close-mobile-sidebar" }),
     collapseSidebar: () => dispatch({ type: "collapse-sidebar" }),
-    cycleTextSize: (direction) => dispatch({ direction, type: "cycle-text-size" }),
+    cycleTextSize: direction => dispatch({ direction, type: "cycle-text-size" }),
     expandSidebar: () => dispatch({ type: "expand-sidebar" }),
     openAddText: () => dispatch({ type: "open-add-text" }),
     openLibrary: () => {
@@ -176,7 +178,7 @@ function createAppWorkspaceModel(
       navigate(APP_ROUTES.library);
     },
     openMobileSidebar: () => dispatch({ type: "open-mobile-sidebar" }),
-    openText: (text) => {
+    openText: text => {
       selectedWord.clearSelectedWord();
       dispatch({ type: "open-text" });
       navigate(readerRoute(text.id));
@@ -186,7 +188,7 @@ function createAppWorkspaceModel(
       dispatch({ type: "open-vocabulary" });
       navigate(APP_ROUTES.vocabulary);
     },
-    selectWord: (selection) => {
+    selectWord: selection => {
       selectedWord.selectWord(selection);
       dispatch({ type: "select-word" });
     },
