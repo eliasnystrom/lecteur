@@ -1,0 +1,50 @@
+.form {
+  display: grid;
+  padding: 24px 28px 28px;
+  gap: 11px;
+
+  > label {
+    margin-top: 6px;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 650;
+  }
+
+  > input,
+  > textarea {
+    width: 100%;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    color: var(--ink);
+    background: var(--surface);
+    outline: none;
+
+    &:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+  }
+
+  > input {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+
+  > textarea {
+    min-height: 210px;
+    padding: 12px;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  > footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+    gap: 10px;
+  }
+
+  @media (width <= 520px) {
+    padding: 20px;
+  }
+}
