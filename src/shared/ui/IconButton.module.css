@@ -1,0 +1,33 @@
+.button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--radius-control);
+  color: var(--ink-soft);
+  background: transparent;
+
+  &:hover {
+    color: var(--ink);
+    background: var(--surface-muted);
+  }
+
+  &:focus-visible {
+    outline: var(--ring);
+    outline-offset: var(--ring-offset);
+  }
+}
+
+.quiet {
+  border: 1px solid transparent;
+}
+
+.outline {
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
+}

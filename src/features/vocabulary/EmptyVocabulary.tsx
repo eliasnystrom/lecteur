@@ -1,10 +1,9 @@
 import type { ReactElement } from "react";
 
 import type { ReaderText } from "@/features/reader";
-import { Icon } from "@/shared/ui";
+import { Button, Icon } from "@/shared/ui";
 
 import styles from "./EmptyVocabulary.module.css";
-import buttonStyles from "@/shared/ui/Button.module.css";
 
 interface EmptyVocabularyProps {
   hasWords: boolean;
@@ -28,11 +27,7 @@ export function EmptyVocabulary({
           ? "Choose another filter to see the rest of your words."
           : "Open a text and mark a word as Learning or Known. It will appear here."}
       </p>
-      {text && (
-        <button className={buttonStyles.primary} onClick={() => onOpenText(text)} type="button">
-          Open your text
-        </button>
-      )}
+      {text && <Button onClick={() => onOpenText(text)}>Open your text</Button>}
     </section>
   );
 }

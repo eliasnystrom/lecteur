@@ -1,10 +1,11 @@
 import { useId, type ReactElement } from "react";
 
+import { Eyebrow } from "@/shared/ui";
+
 import type { LearningStatus } from "./types";
 import { WordStatusChoices } from "./WordStatusChoices";
 
 import styles from "./WordStatusSection.module.css";
-import typographyStyles from "@/shared/ui/Typography.module.css";
 
 interface WordStatusSectionProps {
   onSetStatus: (status: LearningStatus | null) => void;
@@ -16,7 +17,7 @@ export function WordStatusSection({ onSetStatus, status }: WordStatusSectionProp
 
   return (
     <section aria-labelledby={headingId} className={styles.section}>
-      <p className={typographyStyles.eyebrow}>Your progress</p>
+      <Eyebrow>Your progress</Eyebrow>
       <h3 id={headingId}>How well do you know it?</h3>
       <p className={styles.description}>No score needed. You can change this whenever you like.</p>
       <WordStatusChoices onSetStatus={onSetStatus} status={status} />

@@ -1,12 +1,11 @@
 import { useState, type ReactElement, type SyntheticEvent } from "react";
 
 import type { SavedTextDraft } from "@/features/reader";
-import { Icon } from "@/shared/ui";
+import { Button, Icon } from "@/shared/ui";
 
 import { AddTextFields } from "./AddTextFields";
 
 import styles from "./AddTextForm.module.css";
-import buttonStyles from "@/shared/ui/Button.module.css";
 
 interface AddTextFormProps {
   onClose: () => void;
@@ -34,13 +33,13 @@ export function AddTextForm({ onClose, onSave }: AddTextFormProps): ReactElement
         title={title}
       />
       <footer>
-        <button className={buttonStyles.ghost} onClick={onClose} type="button">
+        <Button variant="ghost" onClick={onClose}>
           Cancel
-        </button>
-        <button className={buttonStyles.primary} disabled={!isValid} type="submit">
+        </Button>
+        <Button disabled={!isValid} type="submit">
           Save and read
           <Icon name="arrow" size={17} />
-        </button>
+        </Button>
       </footer>
     </form>
   );

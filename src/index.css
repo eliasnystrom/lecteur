@@ -1,6 +1,5 @@
 :root {
-  font-family:
-    Inter, "Avenir Next", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
   font-synthesis: none;
   text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
@@ -13,11 +12,11 @@
 
 html {
   min-width: 320px;
-  background: #f3f0e9;
+  background: var(--canvas);
 }
 
 html[data-theme="dark"] {
-  background: #171816;
+  background: var(--canvas);
 }
 
 body {
@@ -46,8 +45,8 @@ button:disabled {
 }
 
 ::selection {
-  color: #25342e;
-  background: #d7e5d8;
+  color: var(--selection-ink);
+  background: var(--selection-background);
 }
 
 #root {

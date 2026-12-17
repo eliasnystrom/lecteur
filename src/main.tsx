@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 
 import { App } from "./App";
 
+import "./tokens.css";
 import "./index.css";
 
 const root = document.querySelector("#root");

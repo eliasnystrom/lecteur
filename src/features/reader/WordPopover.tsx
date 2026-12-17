@@ -3,7 +3,7 @@ import { type ReactElement, useId } from "react";
 import type { WordDefinition } from "@/features/dictionary";
 import type { LearningStatus } from "@/features/vocabulary";
 import { WordStatusSection } from "@/features/vocabulary";
-import { Icon } from "@/shared/ui";
+import { IconButton } from "@/shared/ui";
 
 import type { SelectedWord } from "./types";
 import { WordTranslation } from "./WordTranslation";
@@ -31,9 +31,7 @@ export function WordPopover({
     <aside aria-labelledby={headingId} className={styles.panel}>
       <header className={styles.header}>
         <span>Word notes</span>
-        <button aria-label="Close word notes" onClick={onClose} type="button">
-          <Icon name="close" size={18} />
-        </button>
+        <IconButton icon="close" iconSize={18} label="Close word notes" onClick={onClose} />
       </header>
       <div className={styles.body}>
         <div className={styles.titleRow}>

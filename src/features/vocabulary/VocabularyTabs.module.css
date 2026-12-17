@@ -28,7 +28,7 @@
     &[aria-pressed="true"] {
       color: var(--accent-strong);
       background: var(--surface-raised);
-      box-shadow: 0 1px 3px rgb(31 41 37 / 10%);
+      box-shadow: var(--shadow-control);
     }
 
     > span {

@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 import type { AppWorkspaceModel } from "@/app/useAppWorkspace";
 import type { ReaderText, ReaderTextsModel } from "@/features/reader";
 import type { VocabularyStore } from "@/features/vocabulary";
-import { Icon } from "@/shared/ui";
+import { IconButton } from "@/shared/ui";
 
 import { Navigation } from "./Navigation";
 import { TextList } from "./TextList";
@@ -28,17 +28,17 @@ export function ExpandedSidebar({
     <div className={styles.full}>
       <header className={styles.header}>
         <span>Browse</span>
-        <button aria-label="Collapse sidebar" onClick={workspace.collapseSidebar} type="button">
-          <Icon name="chevronLeft" size={18} />
-        </button>
-        <button
-          aria-label="Close library menu"
+        <IconButton
+          icon="chevronLeft"
+          label="Collapse sidebar"
+          onClick={workspace.collapseSidebar}
+        />
+        <IconButton
           className={styles.mobileClose}
+          icon="close"
+          label="Close library menu"
           onClick={workspace.closeMobileSidebar}
-          type="button"
-        >
-          <Icon name="close" size={18} />
-        </button>
+        />
       </header>
       <Navigation activeText={activeText} vocabulary={vocabulary} workspace={workspace} />
       <div className={styles.divider} />
