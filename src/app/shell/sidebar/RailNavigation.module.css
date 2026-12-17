@@ -1,0 +1,55 @@
+.buttons {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  margin-top: 24px;
+  flex-direction: column;
+  gap: 7px;
+
+  > button {
+    position: relative;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 9px;
+    color: var(--ink-soft);
+    background: transparent;
+
+    &:hover {
+      color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    &[aria-current="page"] {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+    }
+  }
+
+  > .add {
+    margin-top: 7px;
+    border: 1px dashed var(--border-strong);
+
+    &:hover {
+      border-color: var(--accent);
+    }
+  }
+}
+
+.count {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: grid;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 4px;
+  place-items: center;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+  color: var(--surface);
+  background: var(--accent);
+  font-size: 9px;
+  font-weight: 750;
+}

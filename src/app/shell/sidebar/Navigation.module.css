@@ -1,0 +1,40 @@
+.nav {
+  display: grid;
+  gap: 4px;
+
+  > button {
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    padding: 9px 10px;
+    border-radius: 8px;
+    gap: 10px;
+    color: var(--ink-soft);
+    background: transparent;
+    font-size: 13px;
+    text-align: left;
+
+    &:hover {
+      color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    &[aria-current="page"] {
+      color: var(--accent-strong);
+      background: var(--accent-soft);
+      font-weight: 650;
+    }
+  }
+}
+
+.count {
+  min-width: 21px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  margin-left: auto;
+  color: var(--accent-strong);
+  background: color-mix(in srgb, var(--accent-soft) 65%, var(--surface));
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
