@@ -6,5 +6,4 @@ beforeEach(() => {
   document.documentElement.style.colorScheme = "";
 });
 
-describe("App", () => {
-});
+describe("App", () => {});

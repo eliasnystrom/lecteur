@@ -1,4 +1,4 @@
-import type { ReaderParagraph, ReaderToken } from './types';
+import type { ReaderParagraph, ReaderToken } from "./types";
 
 // Matches Unicode words with internal apostrophes or hyphens.
 const WORD_TOKEN_PATTERN = /[\p{L}]+(?:['’-][\p{L}]+)*/gu;
