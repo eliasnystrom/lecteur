@@ -7,9 +7,9 @@ import { Icon } from "@/shared/ui";
 import styles from "./LibraryTextCard.module.css";
 
 const MOOD_CLASSES: Record<ReaderText["mood"], string> = {
-  [READER_TEXT_MOODS.reflective]: styles.blue ?? '',
-  [READER_TEXT_MOODS.warm]: styles.rose ?? '',
-  [READER_TEXT_MOODS.calm]: styles.sage ?? '',
+  [READER_TEXT_MOODS.reflective]: styles.blue ?? "",
+  [READER_TEXT_MOODS.warm]: styles.rose ?? "",
+  [READER_TEXT_MOODS.calm]: styles.sage ?? "",
 };
 
 interface LibraryTextCardProps {

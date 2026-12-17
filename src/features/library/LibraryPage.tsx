@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { useId, type ReactElement } from "react";
 
 import { SAMPLE_TEXTS, type ReaderText } from "@/features/reader";
 import { Icon } from "@/shared/ui";
@@ -18,6 +18,7 @@ interface LibraryPageProps {
 
 export function LibraryPage({ onAddText, onOpenText, texts }: LibraryPageProps): ReactElement {
   const [featuredText] = SAMPLE_TEXTS;
+  const libraryHeadingId = useId();
 
   return (
     <div className={styles.page}>
@@ -35,11 +36,11 @@ export function LibraryPage({ onAddText, onOpenText, texts }: LibraryPageProps):
         </button>
       </section>
       {featuredText && <FeaturedTextCard onSelect={onOpenText} text={featuredText} />}
-      <section aria-labelledby="library-texts-heading" className={styles.collection}>
+      <section aria-labelledby={libraryHeadingId} className={styles.collection}>
         <div className={styles.heading}>
           <div>
             <p className={typographyStyles.eyebrow}>Pick a text</p>
-            <h2 id="library-texts-heading">Your library</h2>
+            <h2 id={libraryHeadingId}>Your library</h2>
           </div>
           <span>{texts.length} texts</span>
         </div>

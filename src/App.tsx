@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { useId, type ReactElement } from "react";
 
 import { AppTopbar } from "@/app/shell/AppTopbar";
 import { AppWorkspace } from "@/app/shell/AppWorkspace";
@@ -13,6 +13,7 @@ interface AppProps {
 }
 
 export function App({ storage = browserAppStorage }: AppProps): ReactElement {
+  const workspaceMainId = useId();
   const {
     activeText,
     reader,
@@ -30,12 +31,13 @@ export function App({ storage = browserAppStorage }: AppProps): ReactElement {
       data-focus-mode={workspace.state.focusMode}
       data-theme={theme.resolvedTheme}
     >
-      <a className={styles.skipLink} href="#workspace-main">
+      <a className={styles.skipLink} href={`#${workspaceMainId}`}>
         Skip to reading area
       </a>
       <AppTopbar activeText={activeText} theme={theme} workspace={workspace} />
       <AppWorkspace
         activeText={activeText}
+        mainId={workspaceMainId}
         reader={reader}
         selectedDefinition={selectedDefinition}
         selectedStatus={selectedStatus}

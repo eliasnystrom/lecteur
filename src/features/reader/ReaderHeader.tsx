@@ -6,10 +6,11 @@ import { readingTime, wordCount } from "./utils";
 import styles from "./ReaderHeader.module.css";
 
 interface ReaderHeaderProps {
+  headingId: string;
   text: ReaderText;
 }
 
-export function ReaderHeader({ text }: ReaderHeaderProps): ReactElement {
+export function ReaderHeader({ headingId, text }: ReaderHeaderProps): ReactElement {
   return (
     <header className={styles.heading}>
       <div className={styles.meta}>
@@ -19,7 +20,7 @@ export function ReaderHeader({ text }: ReaderHeaderProps): ReactElement {
         <span aria-hidden="true">•</span>
         <span>{readingTime(text)} min read</span>
       </div>
-      <h1 id="reading-title">{text.title}</h1>
+      <h1 id={headingId}>{text.title}</h1>
       <p>{text.author}</p>
     </header>
   );

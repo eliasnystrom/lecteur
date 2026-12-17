@@ -12,6 +12,7 @@ import styles from "./AppWorkspace.module.css";
 
 interface AppWorkspaceProps {
   activeText: ReaderText | null;
+  mainId: string;
   reader: ReaderTextsModel;
   selectedDefinition: WordDefinition | null;
   selectedStatus: LearningStatus | null;
@@ -21,6 +22,7 @@ interface AppWorkspaceProps {
 
 export function AppWorkspace({
   activeText,
+  mainId,
   reader,
   selectedDefinition,
   selectedStatus,
@@ -39,7 +41,7 @@ export function AppWorkspace({
           workspace={workspace}
         />
       )}
-      <main id="workspace-main" className={styles.main} tabIndex={-1}>
+      <main id={mainId} className={styles.main} tabIndex={-1}>
         <AppRoutes
           activeText={activeText}
           reader={reader}
