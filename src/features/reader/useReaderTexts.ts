@@ -18,7 +18,7 @@ export function useReaderTexts(storage: AppStorage): ReaderTextsModel {
 
   function addText(draft: SavedTextDraft): ReaderText {
     const text = createCustomText(draft);
-    setCustomTexts((current) => current.with(0, text));
+    setCustomTexts(current => current.with(0, text));
     return text;
   }
 

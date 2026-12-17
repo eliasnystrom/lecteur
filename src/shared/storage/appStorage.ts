@@ -39,12 +39,12 @@ function isReaderText(value: unknown): value is ReaderText {
     typeof candidate.difficulty === "string" &&
     isReaderTextMood(candidate.mood) &&
     Array.isArray(candidate.paragraphs) &&
-    candidate.paragraphs.every((paragraph) => typeof paragraph === "string")
+    candidate.paragraphs.every(paragraph => typeof paragraph === "string")
   );
 }
 
 function isReaderTextList(value: unknown): value is ReaderText[] {
-  return Array.isArray(value) && value.every((text) => isReaderText(text));
+  return Array.isArray(value) && value.every(text => isReaderText(text));
 }
 
 function isWordStatuses(value: unknown): value is WordStatuses {
@@ -52,7 +52,7 @@ function isWordStatuses(value: unknown): value is WordStatuses {
     return false;
   }
 
-  return Object.values(value).every((status) => status === "learning" || status === "known");
+  return Object.values(value).every(status => status === "learning" || status === "known");
 }
 
 function reportStorageError(message: string, cause: unknown): void {
@@ -99,14 +99,14 @@ export function createAppStorage(backend: StorageBackend): AppStorage {
     readThemePreference: () =>
       readStoredValue(backend, THEME_STORAGE_KEY, "system", isThemePreference),
     readWordStatuses: () => readStoredValue(backend, WORD_STATUSES_STORAGE_KEY, {}, isWordStatuses),
-    storeCustomTexts: (texts) => storeValue(backend, CUSTOM_TEXTS_STORAGE_KEY, texts),
-    storeThemePreference: (preference) => storeValue(backend, THEME_STORAGE_KEY, preference),
-    storeWordStatuses: (statuses) => storeValue(backend, WORD_STATUSES_STORAGE_KEY, statuses),
+    storeCustomTexts: texts => storeValue(backend, CUSTOM_TEXTS_STORAGE_KEY, texts),
+    storeThemePreference: preference => storeValue(backend, THEME_STORAGE_KEY, preference),
+    storeWordStatuses: statuses => storeValue(backend, WORD_STATUSES_STORAGE_KEY, statuses),
   };
 }
 
 export const localStorageBackend: StorageBackend = {
-  getItem: (key) => window.localStorage.getItem(key),
+  getItem: key => window.localStorage.getItem(key),
   setItem: (key, value) => window.localStorage.setItem(key, value),
 };
 

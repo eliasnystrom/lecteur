@@ -8,7 +8,7 @@ describe("tokenizeParagraph", () => {
       id: "paragraph-1",
     });
 
-    expect(tokens.filter((token) => token.isWord).map((token) => token.value)).toEqual([
+    expect(tokens.filter(token => token.isWord).map(token => token.value)).toEqual([
       "Aujourd’hui",
       "l’été",
       "commence",
@@ -21,8 +21,8 @@ describe("tokenizeParagraph", () => {
       id: "paragraph-2",
     });
 
-    expect(tokens.map((token) => token.value)).toEqual(["Bonjour", ", ", "monde", "!"]);
-    expect(tokens.map((token) => token.id)).toEqual([
+    expect(tokens.map(token => token.value)).toEqual(["Bonjour", ", ", "monde", "!"]);
+    expect(tokens.map(token => token.id)).toEqual([
       "paragraph-2-word-0",
       "paragraph-2-text-7",
       "paragraph-2-word-9",

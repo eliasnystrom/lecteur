@@ -21,7 +21,7 @@ export function VocabularyTabs({ filter, onChange, words }: VocabularyTabsProps)
   return (
     <fieldset className={styles.tabs}>
       <legend className={accessibilityStyles.visuallyHidden}>Vocabulary filter</legend>
-      {FILTERS.map((option) => (
+      {FILTERS.map(option => (
         <button
           aria-pressed={filter === option.value}
           key={option.value}

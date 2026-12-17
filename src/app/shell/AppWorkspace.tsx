@@ -48,7 +48,7 @@ export function AppWorkspace({
         <WordPopover
           definition={selectedDefinition}
           onClose={workspace.clearSelectedWord}
-          onSetStatus={(status) => vocabulary.setStatus(selectedWord.word, status)}
+          onSetStatus={status => vocabulary.setStatus(selectedWord.word, status)}
           selectedWord={selectedWord}
           status={selectedStatus}
         />

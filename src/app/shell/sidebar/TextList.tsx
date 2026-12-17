@@ -19,7 +19,7 @@ export function TextList({ reader, workspace }: TextListProps): ReactElement {
         </button>
       </div>
       <div className={styles.list}>
-        {reader.texts.map((text) => (
+        {reader.texts.map(text => (
           <button
             aria-label={`Read ${text.title}`}
             aria-current={

@@ -167,7 +167,7 @@ function createAppWorkspaceModel(
     closeAddText: () => dispatch({ type: "close-add-text" }),
     closeMobileSidebar: () => dispatch({ type: "close-mobile-sidebar" }),
     collapseSidebar: () => dispatch({ type: "collapse-sidebar" }),
-    cycleTextSize: (direction) => dispatch({ direction, type: "cycle-text-size" }),
+    cycleTextSize: direction => dispatch({ direction, type: "cycle-text-size" }),
     expandSidebar: () => dispatch({ type: "expand-sidebar" }),
     openAddText: () => dispatch({ type: "open-add-text" }),
     openLibrary: () => {
@@ -176,7 +176,7 @@ function createAppWorkspaceModel(
       navigate(APP_ROUTES.library);
     },
     openMobileSidebar: () => dispatch({ type: "open-mobile-sidebar" }),
-    openText: (text) => {
+    openText: text => {
       selectedWord.clearSelectedWord();
       dispatch({ type: "open-text" });
       navigate(readerRoute(text.id));
@@ -186,7 +186,7 @@ function createAppWorkspaceModel(
       dispatch({ type: "open-vocabulary" });
       navigate(APP_ROUTES.vocabulary);
     },
-    selectWord: (selection) => {
+    selectWord: selection => {
       selectedWord.selectWord(selection);
       dispatch({ type: "select-word" });
     },

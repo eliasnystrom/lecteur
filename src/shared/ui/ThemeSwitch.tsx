@@ -25,7 +25,7 @@ export function ThemeSwitch({ preference, setPreference }: ThemeSwitchProps): Re
   return (
     <fieldset className={styles.switch}>
       <legend className={accessibilityStyles.visuallyHidden}>Color theme</legend>
-      {THEME_OPTIONS.map((option) => (
+      {THEME_OPTIONS.map(option => (
         <button
           aria-label={`${option.label} theme`}
           aria-pressed={preference === option.value}

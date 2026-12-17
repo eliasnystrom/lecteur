@@ -39,7 +39,7 @@ export function useLecteurApplication(storage: AppStorage): LecteurApplicationMo
   const vocabulary = useVocabularyStore(storage);
   const workspace = useAppWorkspace();
   const { activeTextId, selectedWord } = workspace.state;
-  const activeText = reader.texts.find((text) => text.id === activeTextId) ?? null;
+  const activeText = reader.texts.find(text => text.id === activeTextId) ?? null;
   const selectedKey = selectedWord === null ? null : normalizeWord(selectedWord.word);
   const selectedDefinition = selectedKey === null ? null : lookup(dictionary, selectedKey);
 

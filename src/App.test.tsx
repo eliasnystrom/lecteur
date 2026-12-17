@@ -121,7 +121,7 @@ describe("App storage", () => {
     const user = userEvent.setup();
     const values = new Map<string, string>([["lecteur:theme", JSON.stringify("dark")]]);
     const backend: StorageBackend = {
-      getItem: (key) => values.get(key) ?? null,
+      getItem: key => values.get(key) ?? null,
       setItem: (key, value) => values.set(key, value),
     };
 

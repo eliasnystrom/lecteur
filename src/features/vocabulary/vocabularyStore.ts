@@ -29,7 +29,7 @@ export function useVocabularyStore(storage: AppStorage): VocabularyStore {
   const [statuses, setStatuses] = useState(storage.readWordStatuses);
   const { learning: learningStatuses = [], known: knownStatuses = [] } = Object.groupBy(
     Object.values(statuses),
-    (status) => status,
+    status => status,
   );
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export function useVocabularyStore(storage: AppStorage): VocabularyStore {
   }, [statuses, storage]);
 
   function setStatus(word: string, status: LearningStatus | null): void {
-    setStatuses((current) => updateWordStatus(current, word, status));
+    setStatuses(current => updateWordStatus(current, word, status));
   }
 
   return {

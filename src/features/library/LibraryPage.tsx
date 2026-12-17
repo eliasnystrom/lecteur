@@ -41,7 +41,7 @@ export function LibraryPage({ onAddText, onOpenText, texts }: LibraryPageProps):
           <span>{texts.length} texts</span>
         </div>
         <div className={styles.grid}>
-          {texts.map((text) => (
+          {texts.map(text => (
             <LibraryTextCard key={text.id} onSelect={onOpenText} text={text} />
           ))}
         </div>

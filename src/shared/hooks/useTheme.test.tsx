@@ -35,7 +35,7 @@ function installSystemTheme(initiallyDark: boolean): {
     configurable: true,
     get: () => isDark,
   });
-  vi.spyOn(window, "matchMedia").mockImplementation((query) => {
+  vi.spyOn(window, "matchMedia").mockImplementation(query => {
     expect(query).toBe(DARK_COLOR_SCHEME_QUERY);
     return mediaQuery;
   });

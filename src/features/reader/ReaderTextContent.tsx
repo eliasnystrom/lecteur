@@ -22,7 +22,7 @@ export function ReaderTextContent({
 }: ReaderTextContentProps): ReactElement {
   return (
     <div aria-label="French reading text" className={styles.text} data-size={textSize}>
-      {getReaderParagraphs(text).map((paragraph) => (
+      {getReaderParagraphs(text).map(paragraph => (
         <ReaderParagraph
           key={paragraph.id}
           onSelectWord={onSelectWord}

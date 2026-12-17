@@ -23,7 +23,7 @@ export function ReaderParagraph({
 }: ReaderParagraphProps): ReactElement {
   return (
     <p>
-      {tokenizeParagraph(paragraph).map((token) => {
+      {tokenizeParagraph(paragraph).map(token => {
         if (!token.isWord) {
           return token.value;
         }

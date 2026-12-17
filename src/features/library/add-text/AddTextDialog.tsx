@@ -19,7 +19,7 @@ export function AddTextDialog({ onClose, onSave }: AddTextDialogProps): ReactEle
       aria-describedby="add-text-description"
       aria-labelledby="add-text-heading"
       className={styles.dialog}
-      onCancel={(event) => {
+      onCancel={event => {
         event.preventDefault();
         closeDialog();
       }}
