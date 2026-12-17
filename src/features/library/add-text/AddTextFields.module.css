@@ -1,0 +1,12 @@
+.hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink-faint);
+  font-size: 12px;
+
+  @media (width <= 520px) {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
