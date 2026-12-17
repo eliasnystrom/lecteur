@@ -1,6 +1,5 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["**/*.css.d.ts"],
   "arrowParens": "avoid",
   "sortImports": true,
 }
