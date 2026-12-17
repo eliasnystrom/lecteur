@@ -3,6 +3,11 @@ import type { ReaderParagraph, ReaderToken } from "./types";
 // Matches Unicode words with internal apostrophes or hyphens.
 const WORD_TOKEN_PATTERN = /[\p{L}]+(?:['’-][\p{L}]+)*/gu;
 
+export function countWords(text: string): number {
+  const matches = text.match(WORD_TOKEN_PATTERN);
+  return matches?.length ?? 0;
+}
+
 export function tokenizeParagraph(paragraph: ReaderParagraph): ReaderToken[] {
   const tokens: ReaderToken[] = [];
   let cursor = 0;

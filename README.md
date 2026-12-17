@@ -43,8 +43,9 @@ Domain behavior lives under `src/features/` in the tokenizer, dictionary, reader
 vocabulary, and speech features. Application composition lives in `src/app/`, while
 reusable storage, hooks, and UI primitives live in `src/shared/`.
 
-## CSS Modules
+## CSS Module types
 
-For coding conventions, see [AGENTS.md](./AGENTS.md).
+`vite-css-modules` generates typed declarations with source maps before development
+and builds. Run `npm run css-types` to regenerate them manually.
 
-`vite-css-modules` patches Vite's CSS Module handling and generates typed declarations with source maps. Run `npm run css-types` to regenerate declarations without starting Vite.
+See [AGENTS.md](./AGENTS.md) for repository-specific implementation conventions.

@@ -1,0 +1,52 @@
+import type { WordStatuses } from "@/features/vocabulary";
+import { Icon } from "@/shared/ui";
+import type { ReactElement } from "react";
+import styles from "./Reader.module.css";
+import { ReaderFooter } from "./ReaderFooter";
+import { ReaderHeader } from "./ReaderHeader";
+import { ReaderHint } from "./ReaderHint";
+import { ReaderTextContent } from "./ReaderTextContent";
+import type { ReaderText, SelectedWord, TextSize } from "./types";
+
+interface ReaderProps {
+  onOpenLibrary: () => void;
+  onSelectWord: (selection: SelectedWord) => void;
+  selectedTokenId: string | null;
+  showReaderHint: boolean;
+  statuses: WordStatuses;
+  text: ReaderText;
+  textSize: TextSize;
+}
+
+export function Reader({
+  onOpenLibrary,
+  onSelectWord,
+  selectedTokenId,
+  showReaderHint,
+  statuses,
+  text,
+  textSize,
+}: ReaderProps): ReactElement {
+  return (
+    <div className={styles.view}>
+      <div className={styles.column}>
+        <button className={styles.backLink} onClick={onOpenLibrary} type="button">
+          <Icon name="chevronLeft" size={16} />
+          Library
+        </button>
+        <article aria-labelledby="reading-title" className={styles.paper}>
+          <ReaderHeader text={text} />
+          {showReaderHint && <ReaderHint />}
+          <ReaderTextContent
+            onSelectWord={onSelectWord}
+            selectedTokenId={selectedTokenId}
+            statuses={statuses}
+            text={text}
+            textSize={textSize}
+          />
+          <ReaderFooter onBack={onOpenLibrary} />
+        </article>
+      </div>
+    </div>
+  );
+}
