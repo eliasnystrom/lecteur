@@ -13,9 +13,24 @@ if (!root) {
   throw new Error("Root element not found");
 }
 
+const queryPrefix = "?/";
+const queryIndex = window.location.search.indexOf(queryPrefix);
+const basePath = import.meta.env.BASE_URL;
+
+if (queryIndex !== -1) {
+  const routeAndQuery = window.location.search.slice(queryIndex + queryPrefix.length);
+  const [route, ...queryParts] = routeAndQuery.split("&");
+  const query = queryParts.join("&");
+  window.history.replaceState(
+    null,
+    "",
+    basePath + route + (query ? `?${query}` : "") + window.location.hash,
+  );
+}
+
 createRoot(root).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>
   </StrictMode>,
