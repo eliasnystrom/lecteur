@@ -1,0 +1,40 @@
+.section {
+  padding-top: 2px;
+  border-top: 1px solid var(--border);
+
+  h3 {
+    margin: 8px 0 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  > .description {
+    margin: 8px 0 15px;
+    color: var(--ink-soft);
+    font-size: 11px;
+    line-height: 1.55;
+  }
+
+  > .clear {
+    padding: 6px 0;
+    margin-top: 9px;
+    color: var(--ink-faint);
+    background: transparent;
+    font-size: 10px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+
+  > .unmarked {
+    margin: 10px 0 0;
+    color: var(--ink-faint);
+    font-size: 10px;
+    text-align: center;
+  }
+}
