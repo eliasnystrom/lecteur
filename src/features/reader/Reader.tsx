@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { useId, type ReactElement } from "react";
 
 import type { WordStatuses } from "@/features/vocabulary";
 import { Icon } from "@/shared/ui";
@@ -30,6 +30,8 @@ export function Reader({
   text,
   textSize,
 }: ReaderProps): ReactElement {
+  const headingId = useId();
+
   return (
     <div className={styles.view}>
       <div className={styles.column}>
@@ -37,8 +39,8 @@ export function Reader({
           <Icon name="chevronLeft" size={16} />
           Library
         </button>
-        <article aria-labelledby="reading-title" className={styles.paper}>
-          <ReaderHeader text={text} />
+        <article aria-labelledby={headingId} className={styles.paper}>
+          <ReaderHeader headingId={headingId} text={text} />
           {showReaderHint && <ReaderHint />}
           <ReaderTextContent
             onSelectWord={onSelectWord}

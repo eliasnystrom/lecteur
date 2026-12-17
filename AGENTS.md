@@ -18,6 +18,8 @@ changes to the codebase.
 ## Project
 
 - Prefer extending the existing structure over introducing application-wide frameworks or abstractions without a clear need.
+- Use React `useId` for component-owned DOM IDs, and pass an ID to a child when the
+  relationship crosses component boundaries.
 
 ## CSS Modules
 

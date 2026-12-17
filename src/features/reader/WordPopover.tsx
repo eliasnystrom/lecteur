@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { type ReactElement, useId } from "react";
 
 import type { WordDefinition } from "@/features/dictionary";
 import type { LearningStatus } from "@/features/vocabulary";
@@ -25,8 +25,10 @@ export function WordPopover({
   selectedWord,
   status,
 }: WordPopoverProps): ReactElement {
+  const headingId = useId();
+
   return (
-    <aside aria-labelledby="word-panel-heading" className={styles.panel}>
+    <aside aria-labelledby={headingId} className={styles.panel}>
       <header className={styles.header}>
         <span>Word notes</span>
         <button aria-label="Close word notes" onClick={onClose} type="button">
@@ -37,7 +39,7 @@ export function WordPopover({
         <div className={styles.titleRow}>
           <div>
             <p className={styles.type}>{definition?.partOfSpeech ?? "French word"}</p>
-            <h2 id="word-panel-heading">{selectedWord.word}</h2>
+            <h2 id={headingId}>{selectedWord.word}</h2>
           </div>
           {definition && <span className={styles.pronunciation}>{definition.pronunciation}</span>}
         </div>

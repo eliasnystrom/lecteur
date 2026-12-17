@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within, type RenderResult } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
@@ -27,13 +27,19 @@ function HistoryBackButton(): ReactElement {
   );
 }
 
-function renderApp({ initialEntry = "/", storage }: RenderAppOptions = {}): void {
-  render(
+function renderApp({ initialEntry = "/", storage }: RenderAppOptions = {}): RenderResult {
+  return render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <App storage={storage} />
       <CurrentPath />
       <HistoryBackButton />
     </MemoryRouter>,
+  );
+}
+
+function getDomIds(containers: HTMLElement[]): string[] {
+  return containers.flatMap(container =>
+    Array.from(container.querySelectorAll<HTMLElement>("[id]"), element => element.id),
   );
 }
 
@@ -44,6 +50,40 @@ beforeEach(() => {
 });
 
 describe("App", () => {
+  it("keeps generated ids unique across mounted app trees", async () => {
+    const user = userEvent.setup();
+    const firstApp = renderApp();
+    const secondApp = renderApp();
+    const apps = [firstApp, secondApp];
+    const containers = apps.map(app => app.container);
+    const libraryIds = getDomIds(containers);
+
+    expect(libraryIds).toHaveLength(new Set(libraryIds).size);
+
+    await user.click(within(firstApp.container).getByRole("button", { name: "Add your text" }));
+    await user.click(within(secondApp.container).getByRole("button", { name: "Add your text" }));
+    const dialogIds = getDomIds(containers);
+    expect(dialogIds).toHaveLength(new Set(dialogIds).size);
+
+    await user.click(within(firstApp.container).getByRole("button", { name: "Close" }));
+    await user.click(within(secondApp.container).getByRole("button", { name: "Close" }));
+    await user.click(
+      within(firstApp.container).getByRole("button", { name: "Open Le café du matin" }),
+    );
+    await user.click(
+      within(secondApp.container).getByRole("button", { name: "Open Le café du matin" }),
+    );
+    const readerIds = getDomIds(containers);
+    expect(readerIds).toHaveLength(new Set(readerIds).size);
+
+    await user.click(within(firstApp.container).getByRole("button", { name: "Look up réverbère" }));
+    await user.click(
+      within(secondApp.container).getByRole("button", { name: "Look up réverbère" }),
+    );
+    const popoverIds = getDomIds(containers);
+    expect(popoverIds).toHaveLength(new Set(popoverIds).size);
+  }, 20_000);
+
   it("opens a text and lets the reader mark a word as learning", async () => {
     const user = userEvent.setup();
     renderApp();

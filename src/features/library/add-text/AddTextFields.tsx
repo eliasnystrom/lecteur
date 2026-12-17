@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { useId, type ReactElement } from "react";
 
 import styles from "./AddTextFields.module.css";
 
@@ -15,20 +15,23 @@ export function AddTextFields({
   onTitleChange,
   title,
 }: AddTextFieldsProps): ReactElement {
+  const contentId = useId();
+  const titleId = useId();
+
   return (
     <>
-      <label htmlFor="text-title">Title</label>
+      <label htmlFor={titleId}>Title</label>
       <input
-        id="text-title"
+        id={titleId}
         onChange={event => onTitleChange(event.target.value)}
         placeholder="A name for this text"
         required
         type="text"
         value={title}
       />
-      <label htmlFor="text-content">French text</label>
+      <label htmlFor={contentId}>French text</label>
       <textarea
-        id="text-content"
+        id={contentId}
         minLength={40}
         onChange={event => onContentChange(event.target.value)}
         placeholder="Collez votre texte ici…"
