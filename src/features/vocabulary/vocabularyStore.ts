@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
-
-import { normalizeWord } from "@/features/tokenizer";
-import type { AppStorage } from "@/shared/storage";
+import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
 
 import type { LearningStatus, WordStatuses } from "./types";
+import { vocabularyActions } from "./vocabularySlice";
 
 export interface VocabularyStore {
   knownCount: number;
@@ -12,34 +10,16 @@ export interface VocabularyStore {
   statuses: WordStatuses;
 }
 
-function updateWordStatus(
-  current: WordStatuses,
-  word: string,
-  status: LearningStatus | null,
-): WordStatuses {
-  const key = normalizeWord(word);
-  if (status) {
-    return { ...current, [key]: status };
-  }
-
-  const next = { ...current };
-  Reflect.deleteProperty(next, key);
-  return next;
-}
-
-export function useVocabularyStore(storage: AppStorage): VocabularyStore {
-  const [statuses, setStatuses] = useState(storage.readWordStatuses);
+export function useVocabularyStore(): VocabularyStore {
+  const dispatch = useAppDispatch();
+  const statuses = useAppSelector(state => state.vocabulary.statuses);
   const { learning: learningStatuses = [], known: knownStatuses = [] } = Object.groupBy(
     Object.values(statuses),
     status => status,
   );
 
-  useEffect(() => {
-    storage.storeWordStatuses(statuses);
-  }, [statuses, storage]);
-
   function setStatus(word: string, status: LearningStatus | null): void {
-    setStatuses(current => updateWordStatus(current, word, status));
+    dispatch(vocabularyActions.wordStatusSet({ status, word }));
   }
 
   return {

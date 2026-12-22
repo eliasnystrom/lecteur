@@ -20,13 +20,18 @@ const THEME_OPTIONS: ThemeOption[] = [
 ];
 
 interface ThemeSwitchProps {
+  disabled?: boolean;
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;
 }
 
-export function ThemeSwitch({ preference, setPreference }: ThemeSwitchProps): ReactElement {
+export function ThemeSwitch({
+  disabled = false,
+  preference,
+  setPreference,
+}: ThemeSwitchProps): ReactElement {
   return (
-    <fieldset className={styles.switch}>
+    <fieldset className={styles.switch} disabled={disabled}>
       <legend className={accessibilityStyles.visuallyHidden}>Color theme</legend>
       {THEME_OPTIONS.map(option => (
         <button
