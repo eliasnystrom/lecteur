@@ -13,15 +13,16 @@ npm run dev
 
 ## Commands
 
-| Command             | Purpose                                                                          |
-| ------------------- | -------------------------------------------------------------------------------- |
-| `npm run check`     | Format check, strict lint, build, and tests                                      |
-| `npm run format`    | Format files (`format:check` checks without changes)                             |
-| `npm run lint`      | Lint TypeScript, React, accessibility, and CSS (`lint:strict` fails on warnings) |
-| `npm run lint:css`  | Check CSS (`lint:css:fix` applies supported fixes)                               |
-| `npm test`          | Run tests in watch mode (`test:run` runs once)                                   |
-| `npm run build`     | Type-check and create a production build                                         |
-| `npm run css-types` | Generate CSS Module types (also runs before development and builds)              |
+| Command                 | Purpose                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| `npm run check`         | Format check, strict lint, build, and tests                                      |
+| `npm run format`        | Format files (`format:check` checks without changes)                             |
+| `npm run lint`          | Lint TypeScript, React, accessibility, and CSS (`lint:strict` fails on warnings) |
+| `npm run lint:css`      | Check CSS (`lint:css:fix` applies supported fixes)                               |
+| `npm test`              | Run tests in watch mode (`test:run` runs once)                                   |
+| `npm run test:coverage` | Run tests once and generate a coverage report                                    |
+| `npm run build`         | Type-check and create a production build                                         |
+| `npm run css-types`     | Generate CSS Module types (also runs before development and builds)              |
 
 ## Storage
 
