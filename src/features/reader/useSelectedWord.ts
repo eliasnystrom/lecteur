@@ -8,7 +8,7 @@ import type { SelectedWord } from "./types";
 export interface SelectedWordModel {
   clearSelectedWord: () => void;
   selectWord: (selection: SelectedWord) => void;
-  selectedWord: SelectedWord | null;
+  selectedWord: SelectedWord | undefined;
 }
 
 export function useSelectedWord(): SelectedWordModel {

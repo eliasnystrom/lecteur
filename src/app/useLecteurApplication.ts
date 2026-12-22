@@ -18,16 +18,16 @@ import { useAppWorkspace, type AppWorkspaceModel } from "./useAppWorkspace";
 
 const dictionary = loadDictionary();
 
-function readStatus(statuses: WordStatuses, key: string | null): LearningStatus | null {
-  return key === null ? null : (statuses[key] ?? null);
+function readStatus(statuses: WordStatuses, key: string | undefined): LearningStatus | undefined {
+  return key ? statuses[key] : undefined;
 }
 
 export interface LecteurApplicationModel {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   reader: ReaderTextsModel;
   saveAndReadText: (draft: SavedTextDraft) => void;
-  selectedDefinition: WordDefinition | null;
-  selectedStatus: LearningStatus | null;
+  selectedDefinition: WordDefinition | undefined;
+  selectedStatus: LearningStatus | undefined;
   theme: ThemeModel;
   vocabulary: VocabularyStore;
   workspace: AppWorkspaceModel;
@@ -39,9 +39,9 @@ export function useLecteurApplication(): LecteurApplicationModel {
   const vocabulary = useVocabularyStore();
   const workspace = useAppWorkspace();
   const { activeTextId, selectedWord } = workspace.state;
-  const activeText = reader.texts.find(text => text.id === activeTextId) ?? null;
-  const selectedKey = selectedWord === null ? null : normalizeWord(selectedWord.word);
-  const selectedDefinition = selectedKey === null ? null : lookup(dictionary, selectedKey);
+  const activeText = reader.texts.find(text => text.id === activeTextId);
+  const selectedKey = selectedWord ? normalizeWord(selectedWord.word) : undefined;
+  const selectedDefinition = selectedKey ? lookup(dictionary, selectedKey) : undefined;
 
   function saveAndReadText(draft: SavedTextDraft): void {
     const text = reader.addText(draft);

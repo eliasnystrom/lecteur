@@ -140,6 +140,13 @@ describe("App", () => {
       "data-status",
       "learning",
     );
+    await user.click(screen.getByRole("button", { name: "Leave unmarked" }));
+
+    expect(screen.getByText("It is currently unmarked.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Look up réverbère" })).toHaveAttribute(
+      "data-status",
+      "unmarked",
+    );
   }, 10_000);
 
   it("supports text import and explicit theme choices", async () => {

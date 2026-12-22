@@ -11,9 +11,9 @@ import { VocabularyTabs } from "./VocabularyTabs";
 import styles from "./VocabularyList.module.css";
 
 interface VocabularyListProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   onOpenText: (text: ReaderText) => void;
-  onSetStatus: (word: string, status: LearningStatus | null) => void;
+  onSetStatus: (word: string, status?: LearningStatus) => void;
   statuses: WordStatuses;
 }
 

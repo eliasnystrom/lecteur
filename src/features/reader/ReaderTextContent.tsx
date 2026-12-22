@@ -10,7 +10,7 @@ import styles from "./ReaderTextContent.module.css";
 
 interface ReaderTextContentProps {
   onSelectWord: (selection: SelectedWord) => void;
-  selectedTokenId: string | null;
+  selectedTokenId: string | undefined;
   statuses: WordStatuses;
   text: ReaderText;
   textSize: TextSize;

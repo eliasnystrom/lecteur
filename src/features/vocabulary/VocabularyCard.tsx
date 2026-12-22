@@ -8,7 +8,7 @@ import type { LearningStatus } from "./types";
 import styles from "./VocabularyCard.module.css";
 
 interface VocabularyCardProps {
-  onSetStatus: (word: string, status: LearningStatus | null) => void;
+  onSetStatus: (word: string, status?: LearningStatus) => void;
   status: LearningStatus;
   word: string;
 }
@@ -43,7 +43,7 @@ export function VocabularyCard({ onSetStatus, status, word }: VocabularyCardProp
         <button
           aria-label={`Remove ${word} from vocabulary`}
           className={styles.remove}
-          onClick={() => onSetStatus(word, null)}
+          onClick={() => onSetStatus(word)}
           type="button"
         >
           <Icon name="close" size={16} />

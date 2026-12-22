@@ -7,7 +7,7 @@ import styles from "./VocabularyHeader.module.css";
 
 interface VocabularyHeaderProps {
   onOpenText: (text: ReaderText) => void;
-  text: ReaderText | null;
+  text: ReaderText | undefined;
 }
 
 export function VocabularyHeader({ onOpenText, text }: VocabularyHeaderProps): ReactElement {

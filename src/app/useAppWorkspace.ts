@@ -14,7 +14,7 @@ import {
 import { APP_ROUTES, readerRoute } from "./routes/routes";
 
 export interface AppWorkspaceState extends WorkspaceState {
-  activeTextId: string | null;
+  activeTextId: string | undefined;
   view: WorkspaceView;
 }
 
@@ -124,12 +124,12 @@ export function useAppWorkspace(): AppWorkspaceModel {
   );
   const readerMatch = useMatch(APP_ROUTES.reader);
   const vocabularyMatch = useMatch(APP_ROUTES.vocabulary);
-  const activeTextId = readerMatch?.params.textId ?? null;
+  const activeTextId = readerMatch?.params.textId;
   let view: WorkspaceView = "library";
 
-  if (readerMatch !== null) {
+  if (readerMatch) {
     view = "reader";
-  } else if (vocabularyMatch !== null) {
+  } else if (vocabularyMatch) {
     view = "vocabulary";
   }
 
@@ -137,7 +137,7 @@ export function useAppWorkspace(): AppWorkspaceModel {
     clearSelectedWord();
 
     if (view === "reader") {
-      if (activeTextId !== null) {
+      if (activeTextId) {
         dispatch(workspaceActions.openText());
       }
     } else if (view === "library") {

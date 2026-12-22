@@ -8,7 +8,7 @@ import styles from "./EmptyVocabulary.module.css";
 interface EmptyVocabularyProps {
   hasWords: boolean;
   onOpenText: (text: ReaderText) => void;
-  text: ReaderText | null;
+  text: ReaderText | undefined;
 }
 
 export function EmptyVocabulary({

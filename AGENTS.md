@@ -22,6 +22,15 @@ changes to the codebase.
   relationship crosses component boundaries.
 - Add a shared React primitive only when it provides consistent behavior or
   accessibility to multiple consumers, not merely to wrap repeated values.
+- Use `property?: T` when a property may be omitted, `property: T | undefined`
+  when a key is always present but its value may be absent, and
+  `property?: T | undefined` only when both omission and an explicit
+  `undefined` are intentional.
+- Prefer `undefined` for app-owned absence. Retain `null` for React and DOM
+  APIs, browser/storage boundaries, and meaningful external contracts.
+- Prefer a simple truthy/falsy check for absence. Be explicit with
+  `!== undefined`, `!== null`, or an equality check only when a falsy value
+  is valid and must not be treated as absent.
 
 ## Persisted data
 

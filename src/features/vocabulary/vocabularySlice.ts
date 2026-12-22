@@ -9,7 +9,7 @@ interface VocabularyState {
 }
 
 interface SetWordStatusPayload {
-  status: LearningStatus | null;
+  status: LearningStatus | undefined;
   word: string;
 }
 
@@ -24,10 +24,10 @@ const vocabularySlice = createSlice({
     wordStatusSet(state, action: PayloadAction<SetWordStatusPayload>) {
       const key = normalizeWord(action.payload.word);
 
-      if (action.payload.status === null) {
-        Reflect.deleteProperty(state.statuses, key);
-      } else {
+      if (action.payload.status) {
         state.statuses[key] = action.payload.status;
+      } else {
+        Reflect.deleteProperty(state.statuses, key);
       }
     },
   },

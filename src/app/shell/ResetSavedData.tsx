@@ -10,11 +10,11 @@ interface ResetSavedDataProps {
 
 export function ResetSavedData({ onReset }: ResetSavedDataProps): ReactElement {
   const [confirming, setConfirming] = useState(false);
-  const [resetError, setResetError] = useState<string | null>(null);
+  const [resetError, setResetError] = useState<string>();
   const [resetting, setResetting] = useState(false);
 
   async function reset(): Promise<void> {
-    setResetError(null);
+    setResetError(undefined);
     setResetting(true);
     try {
       await onReset();
@@ -39,7 +39,7 @@ export function ResetSavedData({ onReset }: ResetSavedDataProps): ReactElement {
           {resetting ? "Resetting..." : "Delete saved data"}
         </Button>
       </div>
-      {resetError !== null && <p role="alert">Could not reset saved data: {resetError}</p>}
+      {resetError && <p role="alert">Could not reset saved data: {resetError}</p>}
     </div>
   );
 }

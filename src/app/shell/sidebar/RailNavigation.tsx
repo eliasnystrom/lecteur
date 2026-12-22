@@ -8,7 +8,7 @@ import { Icon, IconButton } from "@/shared/ui";
 import styles from "./RailNavigation.module.css";
 
 interface RailNavigationProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   vocabulary: VocabularyStore;
   workspace: AppWorkspaceModel;
 }

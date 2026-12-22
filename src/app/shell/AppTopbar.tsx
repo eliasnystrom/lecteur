@@ -8,7 +8,7 @@ import { IconButton, ThemeSwitch } from "@/shared/ui";
 import styles from "./AppTopbar.module.css";
 
 interface AppTopbarProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   ready: boolean;
   theme: ThemeModel;
   workspace: AppWorkspaceModel;

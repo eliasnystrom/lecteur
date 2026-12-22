@@ -171,7 +171,19 @@
     // fine in modern environments
     "no-rest-spread-properties": "allow",
 
+    // `undefined` is the app convention for absent values
+    "no-undefined": "off",
+
     "no-unnecessary-condition": "error",
+
+    "no-useless-undefined": [
+      "warn",
+      {
+        "checkArguments": false,
+        "checkArrowFunctionBody": false,
+      },
+    ],
+
 
     "no-var": "error",
 

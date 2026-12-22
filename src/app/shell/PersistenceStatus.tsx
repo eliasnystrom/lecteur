@@ -19,7 +19,7 @@ export function PersistenceStatus({
 
   return (
     <>
-      {writeError !== null && (
+      {writeError && (
         <p className={styles.notice} role="alert">
           Could not save your reading data: {writeError}
         </p>

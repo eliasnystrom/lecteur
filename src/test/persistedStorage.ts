@@ -25,7 +25,7 @@ export function serializedFixture({
   });
 }
 
-export function createMemoryStorage(initialValue: string | null = null): {
+export function createMemoryStorage(initialValue: string | null): {
   storage: Storage;
   values: Map<string, string>;
 } {
