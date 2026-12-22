@@ -184,7 +184,6 @@
       },
     ],
 
-
     "no-var": "error",
 
     // useful for voiding promises
