@@ -17,6 +17,8 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
     /* Linting */
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,

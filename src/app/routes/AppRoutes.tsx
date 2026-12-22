@@ -11,7 +11,7 @@ import { ReaderRoute } from "./ReaderRoute";
 import { APP_ROUTES } from "./routes";
 
 interface AppRoutesProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   reader: ReaderTextsModel;
   vocabulary: VocabularyStore;
   workspace: AppWorkspaceModel;
@@ -43,7 +43,7 @@ export function AppRoutes({
             activeText={activeText}
             onOpenLibrary={workspace.openLibrary}
             onSelectWord={workspace.selectWord}
-            selectedTokenId={selectedWord?.tokenId ?? null}
+            selectedTokenId={selectedWord?.tokenId}
             showReaderHint={workspace.state.showReaderHint}
             statuses={vocabulary.statuses}
             textSize={workspace.state.textSize}

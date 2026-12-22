@@ -11,11 +11,11 @@ import { WordTranslation } from "./WordTranslation";
 import styles from "./WordPopover.module.css";
 
 interface WordPopoverProps {
-  definition: WordDefinition | null;
+  definition: WordDefinition | undefined;
   onClose: () => void;
-  onSetStatus: (status: LearningStatus | null) => void;
+  onSetStatus: (status: LearningStatus | undefined) => void;
   selectedWord: SelectedWord;
-  status: LearningStatus | null;
+  status: LearningStatus | undefined;
 }
 
 export function WordPopover({

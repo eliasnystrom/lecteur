@@ -5,7 +5,7 @@ import type { WordDefinition } from "@/features/dictionary";
 import styles from "./WordTranslation.module.css";
 
 interface WordTranslationProps {
-  definition: WordDefinition | null;
+  definition: WordDefinition | undefined;
 }
 
 export function WordTranslation({ definition }: WordTranslationProps): ReactElement {

@@ -14,7 +14,7 @@ export interface WorkspaceState {
   focusMode: boolean;
   isAddingText: boolean;
   mobileSidebarOpen: boolean;
-  selectedWord: SelectedWord | null;
+  selectedWord: SelectedWord | undefined;
   showReaderHint: boolean;
   sidebarExpanded: boolean;
   textSize: TextSize;
@@ -24,7 +24,7 @@ const initialState: WorkspaceState = {
   focusMode: false,
   isAddingText: false,
   mobileSidebarOpen: false,
-  selectedWord: null,
+  selectedWord: undefined,
   showReaderHint: true,
   sidebarExpanded: true,
   textSize: "medium",
@@ -35,7 +35,7 @@ const workspaceSlice = createSlice({
   name: "workspace",
   reducers: {
     clearSelectedWord(state) {
-      state.selectedWord = null;
+      state.selectedWord = undefined;
     },
     closeAddText(state) {
       state.isAddingText = false;
@@ -76,7 +76,7 @@ const workspaceSlice = createSlice({
     },
     selectWord(state, action: PayloadAction<SelectedWord>) {
       state.selectedWord =
-        state.selectedWord?.tokenId === action.payload.tokenId ? null : action.payload;
+        state.selectedWord?.tokenId === action.payload.tokenId ? undefined : action.payload;
       state.focusMode = false;
       state.showReaderHint = false;
     },

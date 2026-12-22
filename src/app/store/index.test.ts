@@ -18,6 +18,35 @@ afterEach(() => {
 });
 
 describe("application store persistence", () => {
+  it("sets and clears a selected word", async () => {
+    const { storage } = createMemoryStorage(serializedFixture());
+    const { store } = createAppStore(storage);
+    await waitFor(() => expect(store.getState().persistence.loadStatus).toBe("ready"));
+
+    const selectedWord = { sentence: "Bonjour.", tokenId: "bonjour", word: "Bonjour" };
+    store.dispatch(workspaceActions.selectWord(selectedWord));
+    expect(store.getState().workspace.selectedWord).toEqual(selectedWord);
+
+    store.dispatch(workspaceActions.clearSelectedWord());
+    expect(store.getState().workspace.selectedWord).toBeUndefined();
+
+    store.dispatch(workspaceActions.selectWord(selectedWord));
+    store.dispatch(workspaceActions.selectWord(selectedWord));
+    expect(store.getState().workspace.selectedWord).toBeUndefined();
+  });
+
+  it("clears a vocabulary status with undefined", async () => {
+    const { storage } = createMemoryStorage(serializedFixture());
+    const { store } = createAppStore(storage);
+    await waitFor(() => expect(store.getState().persistence.loadStatus).toBe("ready"));
+
+    store.dispatch(vocabularyActions.wordStatusSet({ status: "known", word: "Bonjour" }));
+    expect(store.getState().vocabulary.statuses).toEqual({ bonjour: "known" });
+
+    store.dispatch(vocabularyActions.wordStatusSet({ status: undefined, word: "Bonjour" }));
+    expect(store.getState().vocabulary.statuses).toEqual({});
+  });
+
   it("round-trips saved domains without persisting the workspace", async () => {
     const savedText = createCustomText({ content: "Bonjour.", title: "Saved" });
     const newText = createCustomText({ content: "Au revoir.", title: "New" });

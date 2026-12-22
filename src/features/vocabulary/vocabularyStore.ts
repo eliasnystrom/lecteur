@@ -6,7 +6,7 @@ import { vocabularyActions } from "./vocabularySlice";
 export interface VocabularyStore {
   knownCount: number;
   learningCount: number;
-  setStatus: (word: string, status: LearningStatus | null) => void;
+  setStatus: (word: string, status: LearningStatus | undefined) => void;
   statuses: WordStatuses;
 }
 
@@ -18,7 +18,7 @@ export function useVocabularyStore(): VocabularyStore {
     status => status,
   );
 
-  function setStatus(word: string, status: LearningStatus | null): void {
+  function setStatus(word: string, status: LearningStatus | undefined): void {
     dispatch(vocabularyActions.wordStatusSet({ status, word }));
   }
 

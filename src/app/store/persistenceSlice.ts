@@ -5,12 +5,12 @@ export const PERSIST_KEY = "lecteur";
 
 interface PersistenceState {
   loadStatus: "loading" | "ready" | "failed";
-  writeError: string | null;
+  writeError: string | undefined;
 }
 
 const initialState: PersistenceState = {
   loadStatus: "loading",
-  writeError: null,
+  writeError: undefined,
 };
 
 export function isFailedRehydrate(action: unknown): action is UnknownAction {

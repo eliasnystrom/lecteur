@@ -8,7 +8,7 @@ import { Icon } from "@/shared/ui";
 import styles from "./Navigation.module.css";
 
 interface NavigationProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   vocabulary: VocabularyStore;
   workspace: AppWorkspaceModel;
 }

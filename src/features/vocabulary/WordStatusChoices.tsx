@@ -6,8 +6,8 @@ import { WordStatusOption } from "./WordStatusOption";
 import styles from "./WordStatusChoices.module.css";
 
 interface WordStatusChoicesProps {
-  onSetStatus: (status: LearningStatus | null) => void;
-  status: LearningStatus | null;
+  onSetStatus: (status: LearningStatus | undefined) => void;
+  status: LearningStatus | undefined;
 }
 
 export function WordStatusChoices({ onSetStatus, status }: WordStatusChoicesProps): ReactElement {

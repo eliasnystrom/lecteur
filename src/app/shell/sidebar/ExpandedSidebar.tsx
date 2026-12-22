@@ -12,7 +12,7 @@ import { VocabularyProgress } from "./VocabularyProgress";
 import styles from "./ExpandedSidebar.module.css";
 
 interface ExpandedSidebarProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   reader: ReaderTextsModel;
   vocabulary: VocabularyStore;
   workspace: AppWorkspaceModel;

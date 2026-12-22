@@ -7,10 +7,10 @@ import type { WordStatuses } from "@/features/vocabulary";
 import { APP_ROUTES } from "./routes";
 
 interface ReaderRouteProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   onOpenLibrary: () => void;
   onSelectWord: (selection: SelectedWord) => void;
-  selectedTokenId: string | null;
+  selectedTokenId: string | undefined;
   showReaderHint: boolean;
   statuses: WordStatuses;
   textSize: TextSize;
@@ -25,7 +25,7 @@ export function ReaderRoute({
   statuses,
   textSize,
 }: ReaderRouteProps): ReactElement {
-  if (activeText === null) {
+  if (!activeText) {
     return <Navigate replace to={APP_ROUTES.library} />;
   }
 

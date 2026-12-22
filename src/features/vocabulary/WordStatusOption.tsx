@@ -8,9 +8,9 @@ import type { LearningStatus } from "./types";
 import styles from "./WordStatusOption.module.css";
 
 interface WordStatusOptionProps {
-  onSetStatus: (status: LearningStatus | null) => void;
+  onSetStatus: (status: LearningStatus | undefined) => void;
   option: LearningStatus;
-  status: LearningStatus | null;
+  status: LearningStatus | undefined;
 }
 
 const OPTION_COPY = {
@@ -38,7 +38,7 @@ export function WordStatusOption({
     <button
       aria-pressed={isActive}
       className={clsx(styles.option, copy.className)}
-      onClick={() => onSetStatus(isActive ? null : option)}
+      onClick={() => onSetStatus(isActive ? undefined : option)}
       type="button"
     >
       <span>{option === "learning" ? "+" : <Icon name="check" size={18} />}</span>

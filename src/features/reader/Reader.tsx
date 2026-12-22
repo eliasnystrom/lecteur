@@ -14,7 +14,7 @@ import styles from "./Reader.module.css";
 interface ReaderProps {
   onOpenLibrary: () => void;
   onSelectWord: (selection: SelectedWord) => void;
-  selectedTokenId: string | null;
+  selectedTokenId: string | undefined;
   showReaderHint: boolean;
   statuses: WordStatuses;
   text: ReaderText;

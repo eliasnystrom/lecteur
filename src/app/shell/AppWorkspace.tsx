@@ -11,11 +11,11 @@ import { Sidebar } from "./sidebar/Sidebar";
 import styles from "./AppWorkspace.module.css";
 
 interface AppWorkspaceProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   mainId: string;
   reader: ReaderTextsModel;
-  selectedDefinition: WordDefinition | null;
-  selectedStatus: LearningStatus | null;
+  selectedDefinition: WordDefinition | undefined;
+  selectedStatus: LearningStatus | undefined;
   vocabulary: VocabularyStore;
   workspace: AppWorkspaceModel;
 }

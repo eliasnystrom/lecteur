@@ -10,7 +10,7 @@ import { RailNavigation } from "./RailNavigation";
 import styles from "./CollapsedSidebar.module.css";
 
 interface CollapsedSidebarProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   vocabulary: VocabularyStore;
   workspace: AppWorkspaceModel;
 }

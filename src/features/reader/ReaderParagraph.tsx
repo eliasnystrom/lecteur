@@ -14,7 +14,7 @@ import styles from "./ReaderParagraph.module.css";
 interface ReaderParagraphProps {
   onSelectWord: (selection: SelectedWord) => void;
   paragraph: ReaderParagraphModel;
-  selectedTokenId: string | null;
+  selectedTokenId: string | undefined;
   statuses: WordStatuses;
 }
 

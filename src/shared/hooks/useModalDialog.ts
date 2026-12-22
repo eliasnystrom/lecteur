@@ -8,7 +8,7 @@ export function useModalDialog(onClose: () => void): {
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (dialog === null) {
+    if (!dialog) {
       return;
     }
 

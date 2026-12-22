@@ -10,7 +10,7 @@ import { ExpandedSidebar } from "./ExpandedSidebar";
 import styles from "./Sidebar.module.css";
 
 interface SidebarProps {
-  activeText: ReaderText | null;
+  activeText: ReaderText | undefined;
   reader: ReaderTextsModel;
   vocabulary: VocabularyStore;
   workspace: AppWorkspaceModel;
