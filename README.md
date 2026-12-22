@@ -24,6 +24,11 @@ npm run dev
 | `npm run build`         | Type-check and create a production build                                         |
 | `npm run css-types`     | Generate CSS Module types (also runs before development and builds)              |
 
+## GitHub Actions
+
+Pull requests, pushes to `main`, and manual runs share the same quality checks and
+upload a coverage report. Only successful pushes to `main` deploy to GitHub Pages.
+
 ## Storage
 
 Redux Persist saves imported texts, word statuses, and the theme preference in
