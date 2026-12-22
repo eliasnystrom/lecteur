@@ -9,11 +9,12 @@ import styles from "./AppTopbar.module.css";
 
 interface AppTopbarProps {
   activeText: ReaderText | null;
+  ready: boolean;
   theme: ThemeModel;
   workspace: AppWorkspaceModel;
 }
 
-export function AppTopbar({ activeText, theme, workspace }: AppTopbarProps): ReactElement {
+export function AppTopbar({ activeText, ready, theme, workspace }: AppTopbarProps): ReactElement {
   const isReading = activeText && workspace.state.view === "reader";
 
   return (
@@ -21,6 +22,7 @@ export function AppTopbar({ activeText, theme, workspace }: AppTopbarProps): Rea
       <div className={styles.start}>
         <IconButton
           className={styles.menu}
+          disabled={!ready}
           icon="menu"
           iconSize={19}
           label="Open library menu"
@@ -53,7 +55,11 @@ export function AppTopbar({ activeText, theme, workspace }: AppTopbarProps): Rea
             textSize={workspace.state.textSize}
           />
         )}
-        <ThemeSwitch preference={theme.preference} setPreference={theme.setPreference} />
+        <ThemeSwitch
+          disabled={!ready}
+          preference={theme.preference}
+          setPreference={theme.setPreference}
+        />
       </div>
     </header>
   );

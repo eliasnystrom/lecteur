@@ -1,4 +1,7 @@
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
+
+import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
+import { workspaceActions } from "@/app/workspaceSlice";
 
 import type { SelectedWord } from "./types";
 
@@ -9,18 +12,19 @@ export interface SelectedWordModel {
 }
 
 export function useSelectedWord(): SelectedWordModel {
-  const [selectedWord, setSelectedWord] = useState<SelectedWord | null>(null);
+  const dispatch = useAppDispatch();
+  const selectedWord = useAppSelector(state => state.workspace.selectedWord);
 
   const clearSelectedWord = useCallback(() => {
-    setSelectedWord(null);
-  }, []);
+    dispatch(workspaceActions.clearSelectedWord());
+  }, [dispatch]);
 
-  const selectWord = useCallback((selection: SelectedWord) => {
-    setSelectedWord(current => {
-      const isSelected = current?.tokenId === selection.tokenId;
-      return isSelected ? null : selection;
-    });
-  }, []);
+  const selectWord = useCallback(
+    (selection: SelectedWord) => {
+      dispatch(workspaceActions.selectWord(selection));
+    },
+    [dispatch],
+  );
 
   return { clearSelectedWord, selectedWord, selectWord };
 }

@@ -1,137 +1,21 @@
-import { useCallback, useEffect, useReducer, type Dispatch } from "react";
+import { useCallback, useEffect } from "react";
 import { useMatch, useNavigate } from "react-router-dom";
 
+import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
+import { workspaceActions, workspaceReducer, type WorkspaceState } from "@/app/workspaceSlice";
 import {
   useSelectedWord,
   type ReaderText,
   type SelectedWord,
   type SelectedWordModel,
-  type TextSize,
   type WorkspaceView,
 } from "@/features/reader";
 
 import { APP_ROUTES, readerRoute } from "./routes/routes";
 
-interface AppWorkspaceReducerState {
-  focusMode: boolean;
-  isAddingText: boolean;
-  mobileSidebarOpen: boolean;
-  showReaderHint: boolean;
-  sidebarExpanded: boolean;
-  textSize: TextSize;
-}
-
-export interface AppWorkspaceState extends AppWorkspaceReducerState {
+export interface AppWorkspaceState extends WorkspaceState {
   activeTextId: string | null;
-  selectedWord: SelectedWord | null;
   view: WorkspaceView;
-}
-
-type AppWorkspaceAction =
-  | { type: "close-add-text" }
-  | { type: "close-mobile-sidebar" }
-  | { type: "collapse-sidebar" }
-  | { type: "cycle-text-size"; direction: "larger" | "smaller" }
-  | { type: "expand-sidebar" }
-  | { type: "open-add-text" }
-  | { type: "open-library" }
-  | { type: "open-mobile-sidebar" }
-  | { type: "open-text" }
-  | { type: "open-vocabulary" }
-  | { type: "select-word" }
-  | { type: "toggle-focus" };
-
-const INITIAL_STATE: AppWorkspaceReducerState = {
-  focusMode: false,
-  isAddingText: false,
-  mobileSidebarOpen: false,
-  showReaderHint: true,
-  sidebarExpanded: true,
-  textSize: "medium",
-};
-
-function updateState(
-  state: AppWorkspaceReducerState,
-  update: Partial<AppWorkspaceReducerState>,
-): AppWorkspaceReducerState {
-  return Object.assign({}, state, update);
-}
-
-function openText(state: AppWorkspaceReducerState): AppWorkspaceReducerState {
-  return updateState(state, {
-    focusMode: false,
-    mobileSidebarOpen: false,
-    showReaderHint: true,
-    sidebarExpanded: false,
-  });
-}
-
-function openLibrary(state: AppWorkspaceReducerState): AppWorkspaceReducerState {
-  return updateState(state, {
-    focusMode: false,
-    mobileSidebarOpen: false,
-    sidebarExpanded: true,
-  });
-}
-
-function selectWord(state: AppWorkspaceReducerState): AppWorkspaceReducerState {
-  return updateState(state, {
-    focusMode: false,
-    showReaderHint: false,
-  });
-}
-
-function cycleTextSize(
-  state: AppWorkspaceReducerState,
-  direction: "larger" | "smaller",
-): AppWorkspaceReducerState {
-  const sizes: TextSize[] = ["small", "medium", "large"];
-  const currentIndex = sizes.indexOf(state.textSize);
-  const nextIndex =
-    direction === "larger"
-      ? Math.min(currentIndex + 1, sizes.length - 1)
-      : Math.max(currentIndex - 1, 0);
-
-  return updateState(state, { textSize: sizes[nextIndex] ?? state.textSize });
-}
-
-export function appWorkspaceReducer(
-  state: AppWorkspaceReducerState,
-  action: AppWorkspaceAction,
-): AppWorkspaceReducerState {
-  switch (action.type) {
-    case "close-add-text":
-      return updateState(state, { isAddingText: false });
-    case "close-mobile-sidebar":
-      return updateState(state, { mobileSidebarOpen: false });
-    case "collapse-sidebar":
-      return updateState(state, { sidebarExpanded: false });
-    case "cycle-text-size":
-      return cycleTextSize(state, action.direction);
-    case "expand-sidebar":
-      return updateState(state, { sidebarExpanded: true });
-    case "open-add-text":
-      return updateState(state, { isAddingText: true });
-    case "open-library":
-      return openLibrary(state);
-    case "open-mobile-sidebar":
-      return updateState(state, { mobileSidebarOpen: true, sidebarExpanded: true });
-    case "open-text":
-      return openText(state);
-    case "open-vocabulary":
-      return updateState(state, {
-        focusMode: false,
-        mobileSidebarOpen: false,
-      });
-    case "select-word":
-      return selectWord(state);
-    case "toggle-focus":
-      return updateState(state, {
-        focusMode: !state.focusMode,
-      });
-    default:
-      return state;
-  }
 }
 
 export interface AppWorkspaceModel {
@@ -151,57 +35,84 @@ export interface AppWorkspaceModel {
   toggleFocus: () => void;
 }
 
+export const appWorkspaceReducer = workspaceReducer;
+
+function createWorkspaceControls(
+  dispatch: ReturnType<typeof useAppDispatch>,
+): Pick<
+  AppWorkspaceModel,
+  | "closeAddText"
+  | "closeMobileSidebar"
+  | "collapseSidebar"
+  | "cycleTextSize"
+  | "expandSidebar"
+  | "openAddText"
+  | "openMobileSidebar"
+> {
+  return {
+    closeAddText: () => {
+      dispatch(workspaceActions.closeAddText());
+    },
+    closeMobileSidebar: () => {
+      dispatch(workspaceActions.closeMobileSidebar());
+    },
+    collapseSidebar: () => {
+      dispatch(workspaceActions.collapseSidebar());
+    },
+    cycleTextSize: direction => {
+      dispatch(workspaceActions.cycleTextSize(direction));
+    },
+    expandSidebar: () => {
+      dispatch(workspaceActions.expandSidebar());
+    },
+    openAddText: () => {
+      dispatch(workspaceActions.openAddText());
+    },
+    openMobileSidebar: () => {
+      dispatch(workspaceActions.openMobileSidebar());
+    },
+  };
+}
+
 function createAppWorkspaceModel(
-  baseState: AppWorkspaceReducerState,
+  baseState: WorkspaceState,
   selectedWord: SelectedWordModel,
-  dispatch: Dispatch<AppWorkspaceAction>,
   routeState: Pick<AppWorkspaceState, "activeTextId" | "view">,
   navigate: (path: string) => void,
+  dispatch: ReturnType<typeof useAppDispatch>,
 ): AppWorkspaceModel {
-  const state = Object.assign({}, baseState, {
-    activeTextId: routeState.activeTextId,
-    selectedWord: selectedWord.selectedWord,
-    view: routeState.view,
-  });
+  const state = Object.assign({}, baseState, routeState);
 
   return {
+    ...createWorkspaceControls(dispatch),
     clearSelectedWord: selectedWord.clearSelectedWord,
-    closeAddText: () => dispatch({ type: "close-add-text" }),
-    closeMobileSidebar: () => dispatch({ type: "close-mobile-sidebar" }),
-    collapseSidebar: () => dispatch({ type: "collapse-sidebar" }),
-    cycleTextSize: direction => dispatch({ direction, type: "cycle-text-size" }),
-    expandSidebar: () => dispatch({ type: "expand-sidebar" }),
-    openAddText: () => dispatch({ type: "open-add-text" }),
     openLibrary: () => {
       selectedWord.clearSelectedWord();
-      dispatch({ type: "open-library" });
+      dispatch(workspaceActions.openLibrary());
       navigate(APP_ROUTES.library);
     },
-    openMobileSidebar: () => dispatch({ type: "open-mobile-sidebar" }),
     openText: text => {
       selectedWord.clearSelectedWord();
-      dispatch({ type: "open-text" });
+      dispatch(workspaceActions.openText());
       navigate(readerRoute(text.id));
     },
     openVocabulary: () => {
       selectedWord.clearSelectedWord();
-      dispatch({ type: "open-vocabulary" });
+      dispatch(workspaceActions.openVocabulary());
       navigate(APP_ROUTES.vocabulary);
     },
-    selectWord: selection => {
-      selectedWord.selectWord(selection);
-      dispatch({ type: "select-word" });
-    },
+    selectWord: selectedWord.selectWord,
     state,
     toggleFocus: () => {
       selectedWord.clearSelectedWord();
-      dispatch({ type: "toggle-focus" });
+      dispatch(workspaceActions.toggleFocus());
     },
   };
 }
 
 export function useAppWorkspace(): AppWorkspaceModel {
-  const [state, dispatch] = useReducer(appWorkspaceReducer, INITIAL_STATE);
+  const dispatch = useAppDispatch();
+  const workspaceState = useAppSelector(state => state.workspace);
   const selectedWord = useSelectedWord();
   const { clearSelectedWord } = selectedWord;
   const routerNavigate = useNavigate();
@@ -227,14 +138,20 @@ export function useAppWorkspace(): AppWorkspaceModel {
 
     if (view === "reader") {
       if (activeTextId !== null) {
-        dispatch({ type: "open-text" });
+        dispatch(workspaceActions.openText());
       }
     } else if (view === "library") {
-      dispatch({ type: "open-library" });
+      dispatch(workspaceActions.openLibrary());
     } else {
-      dispatch({ type: "open-vocabulary" });
+      dispatch(workspaceActions.openVocabulary());
     }
-  }, [activeTextId, clearSelectedWord, view]);
+  }, [activeTextId, clearSelectedWord, dispatch, view]);
 
-  return createAppWorkspaceModel(state, selectedWord, dispatch, { activeTextId, view }, navigate);
+  return createAppWorkspaceModel(
+    workspaceState,
+    selectedWord,
+    { activeTextId, view },
+    navigate,
+    dispatch,
+  );
 }

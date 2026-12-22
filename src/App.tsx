@@ -2,18 +2,20 @@ import { useId, type ReactElement } from "react";
 
 import { AppTopbar } from "@/app/shell/AppTopbar";
 import { AppWorkspace } from "@/app/shell/AppWorkspace";
+import { PersistenceStatus } from "@/app/shell/PersistenceStatus";
+import { useAppSelector } from "@/app/store/hooks";
 import { useLecteurApplication } from "@/app/useLecteurApplication";
 import { AddTextDialog } from "@/features/library";
-import { browserAppStorage, type AppStorage } from "@/shared/storage";
 
 import styles from "@/App.module.css";
 
 interface AppProps {
-  storage?: AppStorage;
+  onResetSavedData: () => Promise<void>;
 }
 
-export function App({ storage = browserAppStorage }: AppProps): ReactElement {
+export function App({ onResetSavedData }: AppProps): ReactElement {
   const workspaceMainId = useId();
+  const loadStatus = useAppSelector(state => state.persistence.loadStatus);
   const {
     activeText,
     reader,
@@ -23,7 +25,7 @@ export function App({ storage = browserAppStorage }: AppProps): ReactElement {
     theme,
     vocabulary,
     workspace,
-  } = useLecteurApplication(storage);
+  } = useLecteurApplication();
 
   return (
     <div
@@ -34,17 +36,25 @@ export function App({ storage = browserAppStorage }: AppProps): ReactElement {
       <a className={styles.skipLink} href={`#${workspaceMainId}`}>
         Skip to reading area
       </a>
-      <AppTopbar activeText={activeText} theme={theme} workspace={workspace} />
-      <AppWorkspace
+      <AppTopbar
         activeText={activeText}
-        mainId={workspaceMainId}
-        reader={reader}
-        selectedDefinition={selectedDefinition}
-        selectedStatus={selectedStatus}
-        vocabulary={vocabulary}
+        ready={loadStatus === "ready"}
+        theme={theme}
         workspace={workspace}
       />
-      {workspace.state.isAddingText && (
+      <PersistenceStatus mainId={workspaceMainId} onResetSavedData={onResetSavedData} />
+      {loadStatus === "ready" && (
+        <AppWorkspace
+          activeText={activeText}
+          mainId={workspaceMainId}
+          reader={reader}
+          selectedDefinition={selectedDefinition}
+          selectedStatus={selectedStatus}
+          vocabulary={vocabulary}
+          workspace={workspace}
+        />
+      )}
+      {loadStatus === "ready" && workspace.state.isAddingText && (
         <AddTextDialog onClose={workspace.closeAddText} onSave={saveAndReadText} />
       )}
     </div>

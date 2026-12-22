@@ -20,6 +20,19 @@ changes to the codebase.
 - Prefer extending the existing structure over introducing application-wide frameworks or abstractions without a clear need.
 - Use React `useId` for component-owned DOM IDs, and pass an ID to a child when the
   relationship crosses component boundaries.
+- Add a shared React primitive only when it provides consistent behavior or
+  accessibility to multiple consumers, not merely to wrap repeated values.
+
+## Persisted data
+
+- For each incompatible persisted-schema change, increment `PERSIST_VERSION` and
+  add a migration keyed by its destination version in `src/app/store/migrations.ts`.
+- Retain migrations for all released versions and preserve `_persist` metadata
+  while transforming the saved slices.
+- Update the current schema validator and test upgrades from every released
+  version, including skipped releases and failure cases.
+- Missing migrations, unsupported versions, and invalid migrated data must stop
+  loading without overwriting saved data.
 
 ## CSS Modules
 

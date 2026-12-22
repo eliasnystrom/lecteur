@@ -1,7 +1,9 @@
-import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 
-import type { AppStorage } from "@/shared/storage";
+import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
 import type { ResolvedTheme, ThemePreference } from "@/shared/types";
+
+import { themeActions } from "./themeSlice";
 
 const DARK_COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -42,8 +44,9 @@ export interface ThemeModel {
   setPreference: (preference: ThemePreference) => void;
 }
 
-export function useTheme(storage: AppStorage): ThemeModel {
-  const [preference, setPreference] = useState<ThemePreference>(storage.readThemePreference);
+export function useTheme(): ThemeModel {
+  const dispatch = useAppDispatch();
+  const preference = useAppSelector(state => state.theme.preference);
   const systemPrefersDark = useSyncExternalStore(
     subscribeToSystemTheme,
     readSystemPrefersDark,
@@ -57,9 +60,9 @@ export function useTheme(storage: AppStorage): ThemeModel {
     applyDocumentTheme(resolvedTheme);
   }, [resolvedTheme]);
 
-  useEffect(() => {
-    storage.storeThemePreference(preference);
-  }, [preference, storage]);
+  function setPreference(nextPreference: ThemePreference): void {
+    dispatch(themeActions.preferenceSet(nextPreference));
+  }
 
   return { preference, resolvedTheme, setPreference };
 }

@@ -1,6 +1,9 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom";
+
+import { createAppStore } from "@/app/store";
 
 import { App } from "./App";
 
@@ -16,6 +19,18 @@ if (!root) {
 const queryPrefix = "?/";
 const queryIndex = window.location.search.indexOf(queryPrefix);
 const basePath = import.meta.env.BASE_URL;
+const { store, persistor } = createAppStore();
+
+async function resetSavedData(): Promise<void> {
+  await persistor.purge();
+  window.location.reload();
+}
+
+window.addEventListener("pagehide", () => {
+  void persistor.flush().catch((error: unknown) => {
+    console.error("Could not save reading data before leaving.", error);
+  });
+});
 
 if (queryIndex !== -1) {
   const routeAndQuery = window.location.search.slice(queryIndex + queryPrefix.length);
@@ -30,8 +45,10 @@ if (queryIndex !== -1) {
 
 createRoot(root).render(
   <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <App />
-    </BrowserRouter>
+    <Provider store={store}>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <App onResetSavedData={resetSavedData} />
+      </BrowserRouter>
+    </Provider>
   </StrictMode>,
 );

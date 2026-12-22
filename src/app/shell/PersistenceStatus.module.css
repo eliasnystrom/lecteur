@@ -1,0 +1,15 @@
+.main {
+  flex: 1 1 auto;
+  padding: 24px;
+
+  div > * {
+    margin: 0 0 12px;
+  }
+}
+
+.notice {
+  margin: 0;
+  padding: 12px 24px;
+  color: var(--ink);
+  background: var(--surface-muted);
+}

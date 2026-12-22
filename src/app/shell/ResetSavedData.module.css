@@ -1,0 +1,8 @@
+.confirmation {
+  padding-top: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}

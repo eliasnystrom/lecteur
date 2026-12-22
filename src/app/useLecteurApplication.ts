@@ -13,7 +13,6 @@ import {
   type WordStatuses,
 } from "@/features/vocabulary";
 import { useTheme, type ThemeModel } from "@/shared/hooks";
-import type { AppStorage } from "@/shared/storage";
 
 import { useAppWorkspace, type AppWorkspaceModel } from "./useAppWorkspace";
 
@@ -34,10 +33,10 @@ export interface LecteurApplicationModel {
   workspace: AppWorkspaceModel;
 }
 
-export function useLecteurApplication(storage: AppStorage): LecteurApplicationModel {
-  const reader = useReaderTexts(storage);
-  const theme = useTheme(storage);
-  const vocabulary = useVocabularyStore(storage);
+export function useLecteurApplication(): LecteurApplicationModel {
+  const reader = useReaderTexts();
+  const theme = useTheme();
+  const vocabulary = useVocabularyStore();
   const workspace = useAppWorkspace();
   const { activeTextId, selectedWord } = workspace.state;
   const activeText = reader.texts.find(text => text.id === activeTextId) ?? null;
